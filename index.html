@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>派客教育（香港）Prep-IN Education (Hong Kong) | CC→UC 升學顧問</title>
+  <meta name="description" content="派客教育（香港）——加州社區學院轉加州大學（CC→UC）升學顧問，加州立法保障、60+年官方路徑，留學顧問及升學規劃服務。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy:   #0d1b2a;
+      --navy2:  #1a2e45;
+      --gold:   #c9a84c;
+      --gold2:  #e8c56a;
+      --text:   #1d1d1f;
+      --muted:  #6e6e73;
+      --bg:     #ffffff;
+      --bg2:    #f7f6f3;
+      --border: #e4e2dd;
+      --green:  #34c759;
+      --blue:   #0071e3;
+      --font-body: 'Noto Sans TC', 'PingFang TC', 'PingFang SC', -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 17px;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: 0.02em;
+      line-height: 1.85;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: 64px;
+      background: rgba(13,27,42,0.92);
+      backdrop-filter: saturate(200%) blur(24px);
+      -webkit-backdrop-filter: saturate(200%) blur(24px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.3s;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 40px;
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo img { width: 34px; height: 34px; border-radius: 8px; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+    .logo-cn  { font-size: 15px; font-weight: 600; color: #fff; letter-spacing: 0.05em; }
+    .logo-en  { font-size: 10px; font-weight: 400; color: rgba(255,255,255,0.45); letter-spacing: 0.06em; }
+    .nav-links { display: flex; gap: 36px; align-items: center; }
+    .nav-links a {
+      font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.65);
+      text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      color: var(--gold) !important;
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 7px 18px; border-radius: 980px;
+      transition: all 0.25s !important;
+    }
+    .nav-cta:hover { background: rgba(201,168,76,0.1) !important; color: var(--gold2) !important; }
+
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(0,113,227,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(transparent, rgba(13,27,42,0.6));
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 40px;
+      width: 100%; position: relative; z-index: 1;
+      padding-top: 120px; padding-bottom: 120px;
+    }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 12px; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 32px; opacity: 0;
+      animation: fadeUp 0.7s ease 0.1s forwards;
+    }
+    .hero-label::before {
+      content: ''; display: block;
+      width: 32px; height: 1px; background: var(--gold);
+    }
+    .hero h1 {
+      font-size: clamp(52px, 7.5vw, 96px);
+      font-weight: 700; line-height: 1.06; letter-spacing: -0.01em;
+      color: #fff; margin-bottom: 28px;
+      opacity: 0; animation: fadeUp 0.7s ease 0.25s forwards;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--gold2) 0%, var(--gold) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .hero-sub {
+      font-size: 19px; font-weight: 300; line-height: 1.9;
+      color: rgba(255,255,255,0.55); max-width: 560px;
+      margin-bottom: 48px; letter-spacing: 0.03em;
+      opacity: 0; animation: fadeUp 0.7s ease 0.4s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      margin-bottom: 88px;
+      opacity: 0; animation: fadeUp 0.7s ease 0.55s forwards;
+    }
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 15px 30px; border-radius: 980px;
+      background: var(--gold); color: var(--navy);
+      font-size: 15px; font-weight: 600; letter-spacing: 0.04em;
+      text-decoration: none; transition: all 0.25s; border: none; cursor: pointer;
+    }
+    .btn-gold:hover { background: var(--gold2); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(201,168,76,0.3); }
+    .btn-outline-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 15px 30px; border-radius: 980px;
+      background: transparent; color: rgba(255,255,255,0.85);
+      font-size: 15px; font-weight: 500; letter-spacing: 0.04em;
+      text-decoration: none; transition: all 0.25s;
+      border: 1.5px solid rgba(255,255,255,0.2);
+    }
+    .btn-outline-white:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      opacity: 0; animation: fadeUp 0.7s ease 0.7s forwards;
+    }
+    .h-stat {
+      padding: 28px 32px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+    .h-stat:last-child { border-right: none; }
+    .h-stat .num {
+      font-size: 48px; font-weight: 700; line-height: 1; margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .h-stat:nth-child(1) .num { color: var(--gold2); }
+    .h-stat:nth-child(2) .num { color: #5eb5f0; }
+    .h-stat:nth-child(3) .num { color: var(--green); }
+    .h-stat:nth-child(4) .num { color: #c084fc; }
+    .h-stat .desc {
+      font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.4);
+      letter-spacing: 0.04em; line-height: 1.6;
+    }
+    .h-stat .src {
+      display: block; font-size: 11px; color: rgba(255,255,255,0.2);
+      margin-top: 4px; letter-spacing: 0.03em;
+    }
+
+    .marquee-strip {
+      background: var(--gold); padding: 12px 0; overflow: hidden;
+    }
+    .marquee-inner {
+      display: flex; gap: 0; white-space: nowrap;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-inner span {
+      font-size: 13px; font-weight: 600; letter-spacing: 0.1em;
+      color: var(--navy); padding: 0 36px; flex-shrink: 0;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .section { padding: 120px 40px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .s-head { margin-bottom: 72px; }
+    .s-head--center { text-align: center; }
+    .s-head--center .s-lead { margin: 0 auto; }
+    .s-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+    }
+    .s-label::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+    .s-head h2 {
+      font-size: clamp(34px, 4.5vw, 54px);
+      font-weight: 700; line-height: 1.12; letter-spacing: -0.01em;
+      color: var(--text); margin-bottom: 18px;
+    }
+    .s-lead {
+      font-size: 18px; font-weight: 300; line-height: 1.9;
+      color: var(--muted); max-width: 600px; letter-spacing: 0.02em;
+    }
+    .s-lead.dark { color: rgba(255,255,255,0.5); }
+    h2.white { color: #fff; }
+
+    .section--dark { background: var(--navy); }
+    .section--dark2 { background: var(--navy2); }
+    .section--warm  { background: var(--bg2); }
+
+    .card {
+      background: #fff; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); transition: all 0.3s;
+    }
+    .card:hover { box-shadow: 0 12px 48px rgba(0,0,0,0.08); transform: translateY(-3px); }
+    .card-body { padding: 36px 32px; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+    .step {
+      display: flex; gap: 20px; padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--gold); background: rgba(201,168,76,0.1);
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .step-content h4 { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; letter-spacing: 0.03em; }
+    .step-content p { font-size: 15px; font-weight: 400; color: var(--muted); line-height: 1.8; letter-spacing: 0.02em; }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .compare-card {
+      border-radius: 20px; padding: 44px 40px; border: 1px solid;
+    }
+    .compare-card.trad { background: #fff9f9; border-color: #fecaca; }
+    .compare-card.rec { background: #f8fff8; border-color: #bbf7d0; }
+    .compare-card .card-badge {
+      display: inline-block; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 980px; margin-bottom: 24px;
+    }
+    .compare-card.trad .card-badge { background: #fee2e2; color: #dc2626; }
+    .compare-card.rec .card-badge { background: #dcfce7; color: #15803d; }
+    .compare-card h3 { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 28px; letter-spacing: 0.02em; }
+    .cmp-row {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,0.04);
+      font-size: 15px; line-height: 1.6;
+    }
+    .cmp-row:last-child { border-bottom: none; }
+    .cmp-row .icon {
+      width: 22px; height: 22px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; flex-shrink: 0; margin-top: 2px;
+    }
+    .compare-card.trad .cmp-row .icon { background: #fecaca; color: #dc2626; }
+    .compare-card.rec .cmp-row .icon { background: #dcfce7; color: #15803d; }
+    .cmp-row strong { font-weight: 600; color: var(--text); display: block; margin-bottom: 2px; }
+    .cmp-row span { font-weight: 400; color: var(--muted); font-size: 14px; }
+
+    .legal-item { margin-bottom: 44px; position: relative; padding-left: 32px; }
+    .legal-item::before {
+      content: ''; position: absolute; left: 0; top: 8px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--gold);
+    }
+    .legal-item .year {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 10px;
+    }
+    .legal-item h4 { font-size: 19px; font-weight: 600; color: #fff; margin-bottom: 10px; letter-spacing: 0.03em; }
+    .legal-item p { font-size: 15px; font-weight: 400; color: rgba(255,255,255,0.5); line-height: 1.85; letter-spacing: 0.02em; }
+    .legal-box {
+      background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 16px; padding: 36px 40px; margin-top: 56px;
+    }
+    .legal-box h4 { font-size: 18px; font-weight: 600; color: var(--gold2); margin-bottom: 16px; letter-spacing: 0.04em; }
+    .legal-box p { font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.65); line-height: 1.9; letter-spacing: 0.02em; }
+    .legal-box p strong { color: #fff; }
+
+    .stat-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px; padding: 40px 28px; text-align: center;
+      transition: all 0.3s;
+    }
+    .stat-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(201,168,76,0.2); }
+    .stat-card .big { font-size: 72px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-bottom: 14px; }
+    .stat-card:nth-child(1) .big { color: var(--gold2); }
+    .stat-card:nth-child(2) .big { color: var(--green); }
+    .stat-card:nth-child(3) .big { color: #5eb5f0; }
+    .stat-card h4 { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 10px; letter-spacing: 0.03em; }
+    .stat-card p { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.45); line-height: 1.75; letter-spacing: 0.02em; margin-bottom: 14px; }
+    .stat-card .src { font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 0.03em; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); }
+
+    .cost-card {
+      border-radius: 20px; padding: 44px 40px; border: 1px solid;
+    }
+    .cost-card.trad { background: #fff9f9; border-color: #fecaca; }
+    .cost-card.rec { background: #f8fff8; border-color: #bbf7d0; }
+    .cost-card h3 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; letter-spacing: 0.02em; }
+    .cost-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 32px; letter-spacing: 0.03em; }
+    .cost-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,0.04);
+      font-size: 15px;
+    }
+    .cost-row:last-child { border-bottom: none; }
+    .cost-row .lbl { color: var(--muted); font-weight: 400; }
+    .cost-row .val { font-weight: 600; color: var(--text); }
+    .cost-row.hi .lbl, .cost-row.hi .val { color: #15803d; font-weight: 700; }
+    .saving-callout {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1px solid #fde68a; border-radius: 20px;
+      padding: 44px 48px; display: flex; align-items: center; gap: 52px;
+      margin-top: 32px;
+    }
+    .saving-num { font-size: 80px; font-weight: 800; color: var(--gold); letter-spacing: -0.03em; line-height: 1; flex-shrink: 0; }
+    .saving-callout h4 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 10px; letter-spacing: 0.03em; }
+    .saving-callout p { font-size: 15px; font-weight: 400; color: var(--muted); line-height: 1.85; letter-spacing: 0.02em; }
+
+    .prog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .prog-card {
+      background: var(--navy2); border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: all 0.35s;
+    }
+    .prog-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .prog-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin: 36px 36px 24px;
+    }
+    .prog-body { padding: 0 36px 36px; }
+    .prog-body h4 { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 12px; letter-spacing: 0.02em; }
+    .prog-body p { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.45); line-height: 1.85; letter-spacing: 0.02em; }
+
+    .wechat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .wechat-info h3 { font-size: 34px; font-weight: 700; color: var(--text); margin-bottom: 20px; line-height: 1.25; letter-spacing: 0.01em; }
+    .wechat-info p { font-size: 16px; font-weight: 400; color: var(--muted); line-height: 2; margin-bottom: 12px; letter-spacing: 0.02em; }
+    .wechat-info p strong { color: var(--text); font-weight: 600; }
+    .wechat-id-row {
+      display: flex; align-items: center; gap: 14px;
+      margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border);
+    }
+    .wechat-icon {
+      width: 48px; height: 48px; background: #07c160; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .wechat-id-row span { font-size: 14px; color: var(--muted); letter-spacing: 0.04em; }
+    .wechat-qr-box {
+      background: var(--bg2); border-radius: 24px;
+      padding: 48px; text-align: center;
+    }
+    .wechat-qr-box img {
+      width: 280px; height: 280px; border-radius: 16px;
+      background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      display: block; margin: 0 auto 20px;
+    }
+    .wechat-qr-box .label { font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: 0.04em; }
+    .wechat-qr-box .sub   { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 0.05em; }
+
+    .form-card {
+      background: var(--bg2); border-radius: 24px;
+      padding: 52px 48px;
+    }
+    .form-card h3 { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 32px; letter-spacing: 0.02em; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 8px; letter-spacing: 0.06em; text-transform: uppercase; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%; padding: 14px 16px;
+      border: 1px solid var(--border); border-radius: 12px;
+      font-size: 16px; font-family: var(--font-body);
+      background: #fff; color: var(--text);
+      letter-spacing: 0.02em; transition: all 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 96px; }
+    .submit-btn {
+      width: 100%; padding: 16px;
+      background: var(--gold); color: var(--navy);
+      border: none; border-radius: 980px;
+      font-size: 15px; font-weight: 700; cursor: pointer;
+      letter-spacing: 0.05em; transition: all 0.25s; margin-top: 8px;
+    }
+    .submit-btn:hover { background: var(--gold2); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(201,168,76,0.3); }
+
+    .contact-info { }
+    .contact-info h3 { font-size: 28px; font-weight: 700; color: var(--text); margin-bottom: 40px; letter-spacing: 0.02em; }
+    .contact-row { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 30px; }
+    .contact-icon {
+      width: 44px; height: 44px; background: rgba(201,168,76,0.1);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 20px; flex-shrink: 0;
+    }
+    .contact-label { font-size: 11px; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 5px; }
+    .contact-value { font-size: 16px; font-weight: 400; color: var(--text); line-height: 1.7; letter-spacing: 0.02em; }
+    .contact-value a { color: var(--text); text-decoration: none; }
+    .contact-value a:hover { color: var(--gold); }
+
+    .cta-section {
+      padding: 130px 40px; text-align: center;
+      background: var(--navy);
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse 50% 60% at 50% 50%, rgba(201,168,76,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+    .cta-section h2 { font-size: clamp(38px, 5vw, 60px); font-weight: 700; color: #fff; margin-bottom: 20px; line-height: 1.1; letter-spacing: -0.01em; }
+    .cta-section p { font-size: 17px; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 1.9; margin-bottom: 44px; letter-spacing: 0.02em; }
+    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
+    .cta-trust { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; }
+    .cta-trust span { font-size: 13px; color: rgba(255,255,255,0.35); display: flex; align-items: center; gap: 8px; letter-spacing: 0.04em; }
+
+    footer { background: #080f18; padding: 44px 40px; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-brand { font-size: 13px; color: rgba(255,255,255,0.3); letter-spacing: 0.04em; }
+    .footer-links { display: flex; gap: 28px; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,0.3); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    .divider { height: 1px; background: var(--border); max-width: 1200px; margin: 0 auto; }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .wechat-grid { grid-template-columns: 1fr; gap: 48px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .section { padding: 80px 24px; }
+      .container { padding: 0 24px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: 1fr; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .prog-grid { grid-template-columns: 1fr; }
+      .cost-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .saving-callout { flex-direction: column; gap: 20px; padding: 32px; }
+      .hero-inner { padding-left: 24px; padding-right: 24px; }
+      .cta-section { padding: 80px 24px; }
+      footer { padding: 32px 24px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .wechat-qr-box img { width: 240px; height: 240px; }
+      .form-card { padding: 32px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <div style="width:34px;height:34px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;">📚</div>
+      <div class="logo-text">
+        <span class="logo-cn">派客教育（香港）</span>
+        <span class="logo-en">Prep-IN Education (Hong Kong)</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#p1">認識 CC→UC</a>
+      <a href="#p2">路徑對比</a>
+      <a href="#p3">合法性</a>
+      <a href="#p4">費用</a>
+      <a href="#wechat">微信</a>
+      <a href="#contact" class="nav-cta">免費評估</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-label">派客教育（香港）Prep-IN Education (Hong Kong)</div>
+    <h1>更確定的<br><em>升學方式</em></h1>
+    <p class="hero-sub">
+      不是省錢的捷徑，是加州政府立法保障的官方升學路徑。<br>
+      讓孩子用另一套規則，重新競争加州大學。
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-gold">免費升學評估 →</a>
+      <a href="https://wa.me/85251045829" class="btn-outline-white">💬 WhatsApp 查詢</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="h-stat">
+        <div class="num">75%</div>
+        <div class="desc">CC 轉 UC 申請者成功獲得錄取<span class="src">UC Official Data, 2025</span></div>
+      </div>
+      <div class="h-stat">
+        <div class="num">91%</div>
+        <div class="desc">UC 轉學生來自加州社區學院<span class="src">UC Official Data, 2025</span></div>
+      </div>
+      <div class="h-stat">
+        <div class="num">49%</div>
+        <div class="desc">加州高中生選擇先讀 CC<span class="src">CA Dept. of Education, 2025</span></div>
+      </div>
+      <div class="h-stat">
+        <div class="num">$0</div>
+        <div class="desc">低收入家庭可獲全額資助學費<span class="src">UC Financial Aid</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>⚖️ 加州立法保障 · 60+ 年歷史</span>
+    <span>📍 派客教育（香港）Prep-IN Education (Hong Kong)</span>
+    <span>🎓 CC→UC 官方升學路徑</span>
+    <span>✅ 6 所 UC 分校提供 TAG 保證錄取</span>
+    <span>🌉 加州社區學院 × 加州大學</span>
+    <span>📞 +852 5104 5829</span>
+    <span>⚖️ 加州立法保障 · 60+ 年歷史</span>
+    <span>📍 派客教育（香港）Prep-IN Education (Hong Kong)</span>
+    <span>🎓 CC→UC 官方升學路徑</span>
+    <span>✅ 6 所 UC 分校提供 TAG 保證錄取</span>
+    <span>🌉 加州社區學院 × 加州大學</span>
+    <span>📞 +852 5104 5829</span>
+  </div>
+</div>
+
+<!-- PART 1 -->
+<section class="section" id="p1">
+  <div class="container">
+    <div class="s-head">
+      <div class="s-label">Part 01</div>
+      <h2>什麼是 CC → UC？</h2>
+      <p class="s-lead">先把三個關鍵詞弄清楚，後面的內容就很容易理解。</p>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="card">
+        <div class="card-body">
+          <div style="font-size:40px;margin-bottom:20px;">🏫</div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">詞語 1</div>
+          <h3 style="font-size:28px;font-weight:700;margin-bottom:4px;letter-spacing:0.02em;color:var(--text);">CC</h3>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:18px;letter-spacing:0.04em;">Community College · 社區學院</div>
+          <p style="font-size:15px;color:var(--muted);line-height:1.9;letter-spacing:0.02em;">
+            兩年制公立院校，加州共有 <strong style="color:var(--text);">116 所</strong>，屬於加州高等教育三大系統之一（UC / CSU / CC）。並非「野雞學校」，受加州政府監管的正規院校。
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div style="font-size:40px;margin-bottom:20px;">🎓</div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">詞語 2</div>
+          <h3 style="font-size:28px;font-weight:700;margin-bottom:4px;letter-spacing:0.02em;color:var(--text);">UC</h3>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:18px;letter-spacing:0.04em;">University of California · 加州大學</div>
+          <p style="font-size:15px;color:var(--muted);line-height:1.9;letter-spacing:0.02em;">
+            世界頂尖研究型公立大學系統，共 <strong style="color:var(--text);">9 所分校</strong>（伯克利、洛杉矶、聖地亞哥、戴維斯等）。CC 轉 UC 是加州教育體系的正規升學通道之一。
+          </p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-body">
+          <div style="font-size:40px;margin-bottom:20px;">🤝</div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">詞語 3</div>
+          <h3 style="font-size:28px;font-weight:700;margin-bottom:4px;letter-spacing:0.02em;color:var(--text);">TAG</h3>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:18px;letter-spacing:0.04em;">Transfer Admission Guarantee · 保證錄取</div>
+          <p style="font-size:15px;color:var(--muted);line-height:1.9;letter-spacing:0.02em;">
+            受<strong style="color:var(--text);">法律保障</strong>的錄取保障協議。學生在 CC 完成學業目標、達成規定要求，即<strong style="color:var(--text);">100% 獲 UC 分校錄取</strong>——不是面試抽獎。
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:60px;" class="reveal">
+      <h3 style="font-size:20px;font-weight:700;margin-bottom:24px;letter-spacing:0.03em;color:var(--text);">CC → UC 完整升學路徑</h3>
+      <div>
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>中六畢業 → 進入 CC（社區學院）</h4>
+            <p>（內地稱「高中畢業」）就讀 1–2 年，修讀轉學必修課程（IGETC 課程體系）。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>CC 在讀期間 → 申請 TAG（保證錄取）</h4>
+            <p>與 UC 分校簽約，鎖定錄取名額。6 所 UC 分校提供 TAG（戴維斯、爾灣、聖塔芭芭拉、河濱、默塞德、聖克魯茲）。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>CC 畢業 → 直接轉入 UC（第三年）</h4>
+            <p>完成剩餘兩年學業，獲得<strong>加州大學正規學位</strong>，與直申 UC 的學生學位完全一致。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:#fffbf0;border:1px solid #fde68a;border-radius:16px;padding:28px 32px;margin-top:32px;display:flex;gap:16px;align-items:flex-start;" class="reveal">
+      <span style="font-size:24px;flex-shrink:0;margin-top:2px;">💡</span>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--gold);letter-spacing:0.1em;margin-bottom:8px;">關鍵認知</div>
+        <p style="font-size:16px;color:#92400e;line-height:1.9;letter-spacing:0.02em;">CC 轉 UC 不是「降級」，而是<strong>用兩年時間重新準備，用更好的成績申請更好的大學</strong>。最終學位與直申 UC 的學生完全一致。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PART 2 -->
+<section class="section section--warm" id="p2">
+  <div class="container">
+    <div class="s-head s-head--center">
+      <div class="s-label" style="justify-content:center;">Part 02</div>
+      <h2>兩條路，差距有多大？</h2>
+      <p class="s-lead s-head--center">用同一把尺量兩條路徑，你就知道為什麼這條路更值得考慮。</p>
+    </div>
+
+    <div class="compare-grid reveal">
+      <div class="compare-card trad">
+        <div class="card-badge">高風險</div>
+        <h3>美本直申 UC</h3>
+        <div class="cmp-row"><div class="icon">✗</div><div><strong>錄取率 9–15%</strong><span>全美最低檔次 UC 競爭激烈</span></div></div>
+        <div class="cmp-row"><div class="icon">✗</div><div><strong>全球 21 萬人競爭</strong><span>要戰勝幾乎所有申請者</span></div></div>
+        <div class="cmp-row"><div class="icon">✗</div><div><strong>高中 GPA 3.9–4.0</strong><span>硬性門檻，沒有商量餘地</span></div></div>
+        <div class="cmp-row"><div class="icon">✗</div><div><strong>SAT 1500+ / ACT 34+</strong><span>備考週期長，長期干擾學業</span></div></div>
+        <div class="cmp-row"><div class="icon">✗</div><div><strong>托福 110+ / 雅思 6.5+</strong><span>語言門檻高，準備壓力大</span></div></div>
+        <div class="cmp-row"><div class="icon">✗</div><div><strong>豐富履歷 + 志願者 + 競賽</strong><span>提前數年規劃，包裝要求極高</span></div></div>
+        <div class="cmp-row"><div class="icon">✗</div><div><strong>文書決定生死</strong><span>與全球頂尖學生競爭文書質量</span></div></div>
+      </div>
+
+      <div class="compare-card rec">
+        <div class="card-badge">高確定性</div>
+        <h3>CC 轉 UC</h3>
+        <div class="cmp-row"><div class="icon">✓</div><div><strong>TAG 保證錄取</strong><span>達成學業要求 = 100% 獲 UC 錄取</span></div></div>
+        <div class="cmp-row"><div class="icon">✓</div><div><strong>約 4.4 萬人申請</strong><span>競爭規模遠小於直申</span></div></div>
+        <div class="cmp-row"><div class="icon">✓</div><div><strong>不看高中 GPA</strong><span>只看 CC 期間 GPA，重新開始</span></div></div>
+        <div class="cmp-row"><div class="icon">✓</div><div><strong>不需要 SAT</strong><span>省去備考時間，專注大學課程</span></div></div>
+        <div class="cmp-row"><div class="icon">✓</div><div><strong>托福 60–90+ / 雅思 5.5+</strong><span>語言門檻友善，準備壓力較小</span></div></div>
+        <div class="cmp-row"><div class="icon">✓</div><div><strong>無需履歷包裝</strong><span>學術成績為主，不看背景活動</span></div></div>
+        <div class="cmp-row"><div class="icon">✓</div><div><strong>標準化轉學動機文書</strong><span>說清楚為什麼想轉，門檻合理</span></div></div>
+      </div>
+    </div>
+
+    <div style="background:#f5f5f7;border-radius:16px;padding:28px 32px;margin-top:32px;display:flex;gap:16px;align-items:flex-start;" class="reveal">
+      <span style="font-size:24px;flex-shrink:0;margin-top:2px;">🎯</span>
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--text);letter-spacing:0.1em;margin-bottom:8px;">本節小結</div>
+        <p style="font-size:16px;color:var(--muted);line-height:1.9;letter-spacing:0.02em;">兩條路的差距不只是分數線，而是<strong style="color:var(--text);">遊戲規則完全不同</strong>。直申 UC 是不確定性極高的彩票遊戲；CC 轉 UC 是一套有法律保障、標準清晰的升學路徑。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PART 3 -->
+<section class="section section--dark" id="p3">
+  <div class="container">
+    <div class="s-head">
+      <div class="s-label">Part 03 · 合法性</div>
+      <h2 class="white">這條路合法嗎？</h2>
+      <p class="s-lead dark">直接從法律源頭說清楚。</p>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="legal-item" style="margin-bottom:0;">
+        <div class="year">1960 年</div>
+        <h4>加州高等教育總體規劃</h4>
+        <p>加州議會立法通過，強制建立 CC 轉 UC 通道。以法律形式確立社區學院作為加州高等教育三大系統之一的地位。</p>
+      </div>
+      <div class="legal-item" style="margin-bottom:0;">
+        <div class="year">2005 年</div>
+        <h4>SB 1440 聯邦法案</h4>
+        <p>施瓦辛格州長簽署，規定 CC 學生完成兩年學業並達標，即有資格轉入 UC / CSU。轉學權利受到法律明文保障。</p>
+      </div>
+      <div class="legal-item" style="margin-bottom:0;">
+        <div class="year">2021 年</div>
+        <h4>現代化改革法案</h4>
+        <p>AB 928 / AB 1111 等法案簡化轉學流程，統一 IGETC 課程要求，防止學生因選錯課而損失學分。</p>
+      </div>
+    </div>
+
+    <div class="legal-box reveal">
+      <h4>⚖️ 法律結論</h4>
+      <p>CC 轉 UC 不是「中介發明」的灰色路徑，而是加州政府主導、<strong>立法強制建立的法律保障通道</strong>。入境署官員審核時，這是加州教育體系的正規軌道。</p>
+    </div>
+  </div>
+</section>
+
+<!-- PART 4 - LOCAL -->
+<section class="section" id="p4local">
+  <div class="container">
+    <div class="s-head s-head--center">
+      <div class="s-label" style="justify-content:center;">Part 04</div>
+      <h2>這是加州本地學生的主流選擇</h2>
+      <p class="s-lead s-head--center">不是留學生的專屬路徑，是加州本地家庭的主流升學方式。</p>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="stat-card">
+        <div class="big">49%</div>
+        <h4>加州高中生選擇 CC</h4>
+        <p>每年近半數的加州高中畢業生選擇先進入社區學院，再轉入四年制大學。</p>
+        <div class="src">California Dept. of Education, 2025</div>
+      </div>
+      <div class="stat-card">
+        <div class="big">91%</div>
+        <h4>UC 轉學生來自 CC</h4>
+        <p>加州大學的轉學生中，絕大多數來自加州社區學院，遠超其他來源。</p>
+        <div class="src">UC Official Transfer Website, 2025</div>
+      </div>
+      <div class="stat-card">
+        <div class="big">75%</div>
+        <h4>CC 轉 UC 申請成功率</h4>
+        <p>符合條件的 CC 轉學申請者中，75% 成功獲得 UC 錄取。</p>
+        <div class="src">UC Official Transfer Website, 2025</div>
+      </div>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:20px;padding:56px 64px;display:flex;gap:48px;align-items:center;margin-top:48px;" class="reveal">
+      <div style="flex:1;">
+        <h3 style="font-size:22px;font-weight:700;color:#fff;margin-bottom:18px;letter-spacing:0.03em;">給家長的核心洞察</h3>
+        <p style="font-size:16px;font-weight:300;color:rgba(255,255,255,0.75);line-height:2;letter-spacing:0.02em;">
+          入境署官員審核時看的是：這是不是一個正常、主流的教育選擇。<br><br>
+          <strong style="font-weight:600;color:#fff;">49% 的加州高中生選擇 CC</strong>——這說明這是當地家庭的主流選擇，<strong style="font-weight:600;color:#fff;">不是留學生專屬的奇怪路徑</strong>。
+        </p>
+      </div>
+      <div style="font-size:80px;flex-shrink:0;">📊</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PART 5 - COST -->
+<section class="section section--warm" id="p4">
+  <div class="container">
+    <div class="s-head s-head--center">
+      <div class="s-label" style="justify-content:center;">Part 05</div>
+      <h2>這條路貴不貴？</h2>
+      <p class="s-lead s-head--center">費用確實比直讀 UC 便宜，但不是最重要的。先算清楚，再說重點。</p>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="cost-card trad">
+        <h3>傳統路徑</h3>
+        <div class="sub">UC 四年制直讀（國際生）</div>
+        <div class="cost-row"><span class="lbl">學費</span><span class="val">約 $45,000 / 學年</span></div>
+        <div class="cost-row"><span class="lbl">4 年總學費</span><span class="val">約 $180,000</span></div>
+        <div class="cost-row"><span class="lbl">生活費</span><span class="val">約 $20,000–$25,000 / 學年</span></div>
+        <div class="cost-row"><span class="lbl">4 年總費用</span><span class="val">約 $260,000+</span></div>
+      </div>
+      <div class="cost-card rec">
+        <h3>推薦路徑</h3>
+        <div class="sub">CC 2 年 + UC 2 年</div>
+        <div class="cost-row"><span class="lbl">CC 學費</span><span class="val">約 $12,000–$15,000 / 學年</span></div>
+        <div class="cost-row"><span class="lbl">UC 學費（國際生）</span><span class="val">約 $45,000 / 學年</span></div>
+        <div class="cost-row"><span class="lbl">省下費用</span><span class="val">約 $90,000–$120,000</span></div>
+        <div class="cost-row hi"><span class="lbl">節省</span><span class="val">約港幣 70–90 萬</span></div>
+      </div>
+    </div>
+
+    <div class="saving-callout reveal">
+      <div class="saving-num">-$90K</div>
+      <div>
+        <h4>省下來的錢可以用來……</h4>
+        <p>這不是白送錢，而是把錢花在更值得的地方：升學補習輔導、舊金山或洛杉矶租房、為孩子留教育金。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section section--dark2">
+  <div class="container">
+    <div class="s-head s-head--center">
+      <div class="s-label" style="justify-content:center;color:var(--gold);">派客教育（香港）服務</div>
+      <h2 class="white">為什麼選擇 Prep-IN？</h2>
+      <p class="s-lead dark">派客教育（香港）——專注 CC→UC 升學規劃</p>
+    </div>
+
+    <div class="prog-grid reveal">
+      <div class="prog-card">
+        <div class="prog-icon">🎯</div>
+        <div class="prog-body">
+          <h4>一對一升學評估</h4>
+          <p>根據孩子的實際情況，分析是否適合 CC→UC 路徑，制定個人化升學方案。完全免費。</p>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">📚</div>
+        <div class="prog-body">
+          <h4>CC 選校及課程規劃</h4>
+          <p>推薦適合的加州社區學院，規劃 IGETC 轉學課程，確保學分無損耗、可全部轉入 UC。</p>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">🤝</div>
+        <div class="prog-body">
+          <h4>TAG 申請全程代辦</h4>
+          <p>代為申請 UC 分校保證錄取協議（TAG），跟進每一個審批環節，直到拿到錄取通知書。</p>
+        </div>
+      </div>
+      <div class="prog-card">
+        <div class="prog-icon">✈️</div>
+        <div class="prog-body">
+          <h4>簽證及落地支援</h4>
+          <p>協助準備入境文件，解答簽證疑難，安排抵達後的住宿、交通及學校報到等事宜。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <div class="s-label" style="justify-content:center;color:var(--gold);margin-bottom:24px;">派客教育（香港）Prep-IN Education (Hong Kong)</div>
+    <h2>與其猜測，<br>不如評估</h2>
+    <p>每個孩子的情況不同，適合的路徑也不同。填寫評估表，我們的顧問會根據孩子的實際情況，給出專業建議。</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/85251045829" class="btn-gold">💬 WhatsApp 立即查詢 →</a>
+      <a href="#wechat" class="btn-outline-white">💚 微信</a>
+      <a href="tel:+85251045829" class="btn-outline-white">📞 +852 5104 5829</a>
+    </div>
+    <div class="cta-trust">
+      <span>✅ 完全免費評估</span>
+      <span>✅ 24 小時內回覆</span>
+      <span>✅ 專業顧問一對一</span>
+    </div>
+  </div>
+</section>
+
+<!-- WECHAT -->
+<section class="section" id="wechat" style="padding-top:100px;padding-bottom:100px;">
+  <div class="container">
+    <div class="wechat-grid reveal">
+      <div class="wechat-info">
+        <div style="font-size:48px;margin-bottom:24px;">💚</div>
+        <h3>微信掃碼<br>一對一諮詢</h3>
+        <p>用微信聯絡顧問，<strong>24 小時內回覆</strong>。適合不方便打電話的家長，可傳送孩子成績單、學習情況等資料。</p>
+        <p>顧問會根據孩子的實際情況，給出<strong>專業、誠實的升學建議</strong>——不適合的路徑會直接告訴你。</p>
+        <div class="wechat-id-row">
+          <div class="wechat-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8.5 13.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm7 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </div>
+          <span>長按二維碼識別 · 或加微信 ID</span>
+        </div>
+      </div>
+      <div class="wechat-qr-box">
+        <div style="width:280px;height:280px;background:#f5f5f7;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:180px;">
+          💬
+        </div>
+        <div class="label">掃碼加微信</div>
+        <div class="sub">派客教育（香港）Prep-IN Education (Hong Kong)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT FORM -->
+<section class="section section--warm" style="padding-top:80px;padding-bottom:80px;">
+  <div class="container">
+    <div class="grid-2 reveal">
+      <div class="contact-info">
+        <h3>聯絡派客教育（香港）</h3>
+        <div class="contact-row">
+          <div class="contact-icon">🏢</div>
+          <div>
+            <div class="contact-label">公司地址</div>
+            <div class="contact-value">香港九龍觀塘 EASTCORE 11樓 1113室</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">電話 / WhatsApp</div>
+            <div class="contact-value"><a href="tel:+85251045829">+852 5104 5829</a></div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">辦公時間</div>
+            <div class="contact-value">週一至五 10:00–19:00<br>週六 10:00–14:00</div>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <div class="contact-label">公司全稱</div>
+            <div class="contact-value" style="font-size:14px;">Prep-IN Education (Hong Kong) Consulting Management Company Limited<br>派客教育（香港）諮詢管理有限公司</div>
+          </div>
+        </div>
+      </div>
+      <div class="form-card">
+        <h3>免費升學評估表</h3>
+        <form onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>姓名 *</label>
+              <input type="text" placeholder="你的姓名" required>
+            </div>
+            <div class="form-group">
+              <label>電話 / WhatsApp *</label>
+              <input type="tel" placeholder="+852 XXXX XXXX" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>電郵地址 *</label>
+            <input type="email" placeholder="your@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>孩子現就讀年級</label>
+            <select>
+              <option value="">請選擇</option>
+              <option>小學（Primary）</option>
+              <option>中學（Secondary 1–3 / F.1–F.3）</option>
+              <option>高中（Secondary 4–6 / F.4–F.6）</option>
+              <option>大專 / 大學在讀</option>
+              <option>已完成學歷</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>想了解什麼？</label>
+            <textarea placeholder="孩子的情況或留學目標，隨意寫"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">提交評估申請 →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      © 2026 Prep-IN Education (Hong Kong) Consulting Management Company Limited<br>
+      派客教育（香港）諮詢管理有限公司
+    </div>
+    <div class="footer-links">
+      <a href="#top">回到頂部</a>
+      <a href="https://wa.me/85251045829">WhatsApp</a>
+      <a href="#wechat">微信</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.submit-btn');
+  btn.textContent = '✓ 已收到！24小時內聯絡你';
+  btn.style.background = 'var(--green)';
+  setTimeout(() => {
+    btn.textContent = '提交評估申請 →';
+    btn.style.background = '';
+    e.target.reset();
+  }, 3500);
+}
+
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+reveals.forEach(el => revealObs.observe(el));
+</script>
+
+</body>
+</html>
