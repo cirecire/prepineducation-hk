@@ -4,999 +4,949 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>派客教育（香港）Prep-IN Education (Hong Kong) | CC→UC 升學顧問</title>
-  <meta name="description" content="派客教育（香港）——加州社區學院轉加州大學（CC→UC）升學顧問，加州立法保障、60+年官方路徑，留學顧問及升學規劃服務。">
+  <meta name="description" content="派客教育（香港）——專注加州社區學院轉加州大學（CC→UC）升學規劃，加州立法保障、60+年官方路徑。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --navy:   #0d1b2a;
-      --navy2:  #1a2e45;
-      --gold:   #c9a84c;
-      --gold2:  #e8c56a;
-      --text:   #1d1d1f;
-      --muted:  #6e6e73;
-      --bg:     #ffffff;
-      --bg2:    #f7f6f3;
-      --border: #e4e2dd;
-      --green:  #34c759;
-      --blue:   #0071e3;
-      --font-body: 'Noto Sans TC', 'PingFang TC', 'PingFang SC', -apple-system, sans-serif;
+      /* UCSD 官方配色：深蓝 + 青绿 */
+      --primary: #182949;        /* UCSD 深蓝 */
+      --primary-light: #00C4B4;  /* UCSD 青绿 */
+      --primary-dark: #0d1b2a;   /* 深蓝暗色 */
+      --accent: #00C4B4;         /* UCSD 青绿 */
+      --accent-light: #00e5d4;   /* 亮青绿 */
+
+      /* 中性色 */
+      --text: #1f2937;
+      --text-light: #4b5563;
+      --text-muted: #9ca3af;
+      --bg: #ffffff;
+      --bg-alt: #f0f9ff;         /* 淡蓝背景 */
+      --border: #e5e7eb;
     }
 
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font-body);
-      font-size: 17px;
+    html, body {
+      font-family: 'Noto Sans TC', 'PingFang TC', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text);
       background: var(--bg);
+      line-height: 1.8;
       -webkit-font-smoothing: antialiased;
-      letter-spacing: 0.02em;
-      line-height: 1.85;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: 0.04em;
     }
 
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
 
-    .nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-      height: 64px;
-      background: rgba(13,27,42,0.92);
-      backdrop-filter: saturate(200%) blur(24px);
-      -webkit-backdrop-filter: saturate(200%) blur(24px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
-      transition: background 0.3s;
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== NAV ===== */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.98);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
     .nav-inner {
-      max-width: 1200px; margin: 0 auto; padding: 0 40px;
-      height: 100%; display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 24px; max-width: 1200px; margin: 0 auto;
     }
-    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .logo img { width: 34px; height: 34px; border-radius: 8px; }
-    .logo-text { display: flex; flex-direction: column; line-height: 1.2; }
-    .logo-cn  { font-size: 15px; font-weight: 600; color: #fff; letter-spacing: 0.05em; }
-    .logo-en  { font-size: 10px; font-weight: 400; color: rgba(255,255,255,0.45); letter-spacing: 0.06em; }
-    .nav-links { display: flex; gap: 36px; align-items: center; }
+    .nav-logo { display: flex; align-items: center; gap: 12px; }
+    .nav-logo img { height: 44px; width: auto; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
     .nav-links a {
-      font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.65);
-      text-decoration: none; letter-spacing: 0.06em; transition: color 0.2s;
+      font-size: 15px; font-weight: 500; color: var(--text);
+      transition: color 0.2s; letter-spacing: 0.05em;
     }
-    .nav-links a:hover { color: #fff; }
-    .nav-cta {
-      color: var(--gold) !important;
-      border: 1px solid rgba(201,168,76,0.4);
-      padding: 7px 18px; border-radius: 980px;
-      transition: all 0.25s !important;
+    .nav-links a:hover { color: var(--primary-light); }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
     }
-    .nav-cta:hover { background: rgba(201,168,76,0.1) !important; color: var(--gold2) !important; }
 
+    /* ===== HERO ===== */
     .hero {
-      min-height: 100vh;
-      background: var(--navy);
-      display: flex; align-items: center;
-      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, #1a3a5c 100%);
+      color: #fff;
+      padding: 100px 24px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
     }
     .hero::before {
       content: '';
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,168,76,0.08) 0%, transparent 70%),
-        radial-gradient(ellipse 40% 60% at 20% 80%, rgba(0,113,227,0.06) 0%, transparent 60%);
-      pointer-events: none;
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 20% 50%, rgba(0,196,180,0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 50%, rgba(0,196,180,0.1) 0%, transparent 50%);
     }
-    .hero::after {
-      content: '';
-      position: absolute; bottom: 0; left: 0; right: 0;
-      height: 120px;
-      background: linear-gradient(transparent, rgba(13,27,42,0.6));
-      pointer-events: none;
-    }
-    .hero-inner {
-      max-width: 1200px; margin: 0 auto; padding: 0 40px;
-      width: 100%; position: relative; z-index: 1;
-      padding-top: 120px; padding-bottom: 120px;
-    }
-    .hero-label {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 12px; font-weight: 600; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--gold);
-      margin-bottom: 32px; opacity: 0;
-      animation: fadeUp 0.7s ease 0.1s forwards;
-    }
-    .hero-label::before {
-      content: ''; display: block;
-      width: 32px; height: 1px; background: var(--gold);
-    }
+    .hero .container { position: relative; z-index: 1; }
     .hero h1 {
-      font-size: clamp(52px, 7.5vw, 96px);
-      font-weight: 700; line-height: 1.06; letter-spacing: -0.01em;
-      color: #fff; margin-bottom: 28px;
-      opacity: 0; animation: fadeUp 0.7s ease 0.25s forwards;
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
     }
-    .hero h1 em {
-      font-style: normal;
-      background: linear-gradient(135deg, var(--gold2) 0%, var(--gold) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    .hero h1 .accent { color: var(--accent-light); }
+    .hero .subtitle {
+      font-size: clamp(17px, 2.2vw, 21px);
+      color: rgba(255,255,255,0.95);
+      max-width: 800px;
+      margin: 0 auto 44px;
+      font-weight: 400;
+      line-height: 1.9;
+      letter-spacing: 0.04em;
     }
-    .hero-sub {
-      font-size: 19px; font-weight: 300; line-height: 1.9;
-      color: rgba(255,255,255,0.55); max-width: 560px;
-      margin-bottom: 48px; letter-spacing: 0.03em;
-      opacity: 0; animation: fadeUp 0.7s ease 0.4s forwards;
+    .hero .subtitle strong {
+      display: block;
+      margin-top: 8px;
+      font-weight: 600;
+      color: #fff;
     }
-    .hero-actions {
-      display: flex; gap: 16px; flex-wrap: wrap;
-      margin-bottom: 88px;
-      opacity: 0; animation: fadeUp 0.7s ease 0.55s forwards;
+    .hero .badges {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;
+      margin-bottom: 44px;
     }
-    .btn-gold {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 15px 30px; border-radius: 980px;
-      background: var(--gold); color: var(--navy);
-      font-size: 15px; font-weight: 600; letter-spacing: 0.04em;
-      text-decoration: none; transition: all 0.25s; border: none; cursor: pointer;
+    .hero .badge {
+      background: rgba(0,196,180,0.2);
+      border: 2px solid rgba(0,196,180,0.4);
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 500;
+      backdrop-filter: blur(10px);
+      letter-spacing: 0.05em;
     }
-    .btn-gold:hover { background: var(--gold2); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(201,168,76,0.3); }
-    .btn-outline-white {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 15px 30px; border-radius: 980px;
-      background: transparent; color: rgba(255,255,255,0.85);
-      font-size: 15px; font-weight: 500; letter-spacing: 0.04em;
-      text-decoration: none; transition: all 0.25s;
-      border: 1.5px solid rgba(255,255,255,0.2);
+    .hero .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 18px 48px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 17px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(0,196,180,0.3);
+      letter-spacing: 0.06em;
     }
-    .btn-outline-white:hover { border-color: rgba(255,255,255,0.5); color: #fff; }
-
-    .hero-stats {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      opacity: 0; animation: fadeUp 0.7s ease 0.7s forwards;
-    }
-    .h-stat {
-      padding: 28px 32px;
-      border-right: 1px solid rgba(255,255,255,0.06);
-    }
-    .h-stat:last-child { border-right: none; }
-    .h-stat .num {
-      font-size: 48px; font-weight: 700; line-height: 1; margin-bottom: 8px;
-      letter-spacing: -0.02em;
-    }
-    .h-stat:nth-child(1) .num { color: var(--gold2); }
-    .h-stat:nth-child(2) .num { color: #5eb5f0; }
-    .h-stat:nth-child(3) .num { color: var(--green); }
-    .h-stat:nth-child(4) .num { color: #c084fc; }
-    .h-stat .desc {
-      font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.4);
-      letter-spacing: 0.04em; line-height: 1.6;
-    }
-    .h-stat .src {
-      display: block; font-size: 11px; color: rgba(255,255,255,0.2);
-      margin-top: 4px; letter-spacing: 0.03em;
+    .hero .cta:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(0,196,180,0.4);
     }
 
-    .marquee-strip {
-      background: var(--gold); padding: 12px 0; overflow: hidden;
+    /* ===== SECTIONS ===== */
+    section { padding: 88px 24px; }
+    section h2 {
+      font-size: clamp(28px, 3.5vw, 40px);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 16px;
+      color: var(--text);
+      letter-spacing: 0.03em;
     }
-    .marquee-inner {
-      display: flex; gap: 0; white-space: nowrap;
-      animation: marquee 28s linear infinite;
-    }
-    .marquee-inner span {
-      font-size: 13px; font-weight: 600; letter-spacing: 0.1em;
-      color: var(--navy); padding: 0 36px; flex-shrink: 0;
-    }
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to   { transform: translateX(-50%); }
+    section .lead {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 18px;
+      max-width: 720px;
+      margin: 0 auto 64px;
+      letter-spacing: 0.04em;
+      line-height: 1.9;
     }
 
-    .section { padding: 120px 40px; }
-    .container { max-width: 1200px; margin: 0 auto; }
-
-    .s-head { margin-bottom: 72px; }
-    .s-head--center { text-align: center; }
-    .s-head--center .s-lead { margin: 0 auto; }
-    .s-label {
-      display: inline-flex; align-items: center; gap: 10px;
-      font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
-      text-transform: uppercase; color: var(--gold); margin-bottom: 20px;
+    /* ===== DEFINITION CARDS (CC/UC/TAG) ===== */
+    .definition-section {
+      background: var(--bg-alt);
     }
-    .s-label::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
-    .s-head h2 {
-      font-size: clamp(34px, 4.5vw, 54px);
-      font-weight: 700; line-height: 1.12; letter-spacing: -0.01em;
-      color: var(--text); margin-bottom: 18px;
-    }
-    .s-lead {
-      font-size: 18px; font-weight: 300; line-height: 1.9;
-      color: var(--muted); max-width: 600px; letter-spacing: 0.02em;
-    }
-    .s-lead.dark { color: rgba(255,255,255,0.5); }
-    h2.white { color: #fff; }
-
-    .section--dark { background: var(--navy); }
-    .section--dark2 { background: var(--navy2); }
-    .section--warm  { background: var(--bg2); }
-
-    .card {
-      background: #fff; border-radius: 20px; overflow: hidden;
-      border: 1px solid var(--border); transition: all 0.3s;
-    }
-    .card:hover { box-shadow: 0 12px 48px rgba(0,0,0,0.08); transform: translateY(-3px); }
-    .card-body { padding: 36px 32px; }
-
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-
-    .step {
-      display: flex; gap: 20px; padding: 28px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .step:last-child { border-bottom: none; }
-    .step-num {
-      font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
-      color: var(--gold); background: rgba(201,168,76,0.1);
-      width: 36px; height: 36px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-    }
-    .step-content h4 { font-size: 17px; font-weight: 600; color: var(--text); margin-bottom: 6px; letter-spacing: 0.03em; }
-    .step-content p { font-size: 15px; font-weight: 400; color: var(--muted); line-height: 1.8; letter-spacing: 0.02em; }
-
-    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .compare-card {
-      border-radius: 20px; padding: 44px 40px; border: 1px solid;
-    }
-    .compare-card.trad { background: #fff9f9; border-color: #fecaca; }
-    .compare-card.rec { background: #f8fff8; border-color: #bbf7d0; }
-    .compare-card .card-badge {
-      display: inline-block; font-size: 11px; font-weight: 700;
-      letter-spacing: 0.1em; text-transform: uppercase;
-      padding: 6px 14px; border-radius: 980px; margin-bottom: 24px;
-    }
-    .compare-card.trad .card-badge { background: #fee2e2; color: #dc2626; }
-    .compare-card.rec .card-badge { background: #dcfce7; color: #15803d; }
-    .compare-card h3 { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 28px; letter-spacing: 0.02em; }
-    .cmp-row {
-      display: flex; gap: 14px; align-items: flex-start;
-      padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,0.04);
-      font-size: 15px; line-height: 1.6;
-    }
-    .cmp-row:last-child { border-bottom: none; }
-    .cmp-row .icon {
-      width: 22px; height: 22px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 12px; flex-shrink: 0; margin-top: 2px;
-    }
-    .compare-card.trad .cmp-row .icon { background: #fecaca; color: #dc2626; }
-    .compare-card.rec .cmp-row .icon { background: #dcfce7; color: #15803d; }
-    .cmp-row strong { font-weight: 600; color: var(--text); display: block; margin-bottom: 2px; }
-    .cmp-row span { font-weight: 400; color: var(--muted); font-size: 14px; }
-
-    .legal-item { margin-bottom: 44px; position: relative; padding-left: 32px; }
-    .legal-item::before {
-      content: ''; position: absolute; left: 0; top: 8px;
-      width: 10px; height: 10px; border-radius: 50%;
-      background: var(--gold);
-    }
-    .legal-item .year {
-      font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
-      color: var(--gold); text-transform: uppercase; margin-bottom: 10px;
-    }
-    .legal-item h4 { font-size: 19px; font-weight: 600; color: #fff; margin-bottom: 10px; letter-spacing: 0.03em; }
-    .legal-item p { font-size: 15px; font-weight: 400; color: rgba(255,255,255,0.5); line-height: 1.85; letter-spacing: 0.02em; }
-    .legal-box {
-      background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2);
-      border-radius: 16px; padding: 36px 40px; margin-top: 56px;
-    }
-    .legal-box h4 { font-size: 18px; font-weight: 600; color: var(--gold2); margin-bottom: 16px; letter-spacing: 0.04em; }
-    .legal-box p { font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.65); line-height: 1.9; letter-spacing: 0.02em; }
-    .legal-box p strong { color: #fff; }
-
-    .stat-card {
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 20px; padding: 40px 28px; text-align: center;
+    .definition-card {
+      max-width: 900px;
+      margin: 0 auto 40px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
       transition: all 0.3s;
     }
-    .stat-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(201,168,76,0.2); }
-    .stat-card .big { font-size: 72px; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-bottom: 14px; }
-    .stat-card:nth-child(1) .big { color: var(--gold2); }
-    .stat-card:nth-child(2) .big { color: var(--green); }
-    .stat-card:nth-child(3) .big { color: #5eb5f0; }
-    .stat-card h4 { font-size: 16px; font-weight: 600; color: #fff; margin-bottom: 10px; letter-spacing: 0.03em; }
-    .stat-card p { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.45); line-height: 1.75; letter-spacing: 0.02em; margin-bottom: 14px; }
-    .stat-card .src { font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 0.03em; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.06); }
-
-    .cost-card {
-      border-radius: 20px; padding: 44px 40px; border: 1px solid;
+    .definition-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 12px 32px rgba(0,196,180,0.1);
     }
-    .cost-card.trad { background: #fff9f9; border-color: #fecaca; }
-    .cost-card.rec { background: #f8fff8; border-color: #bbf7d0; }
-    .cost-card h3 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 4px; letter-spacing: 0.02em; }
-    .cost-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 32px; letter-spacing: 0.03em; }
-    .cost-row {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 14px 0; border-bottom: 1px solid rgba(0,0,0,0.04);
+    .definition-card .label {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .definition-card h3 {
+      font-size: 26px;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    .definition-card .full-name {
       font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
     }
-    .cost-row:last-child { border-bottom: none; }
-    .cost-row .lbl { color: var(--muted); font-weight: 400; }
-    .cost-row .val { font-weight: 600; color: var(--text); }
-    .cost-row.hi .lbl, .cost-row.hi .val { color: #15803d; font-weight: 700; }
-    .saving-callout {
-      background: linear-gradient(135deg, #fffbeb, #fef3c7);
-      border: 1px solid #fde68a; border-radius: 20px;
-      padding: 44px 48px; display: flex; align-items: center; gap: 52px;
-      margin-top: 32px;
+    .definition-card .full-name strong {
+      color: var(--accent);
+      font-weight: 600;
     }
-    .saving-num { font-size: 80px; font-weight: 800; color: var(--gold); letter-spacing: -0.03em; line-height: 1; flex-shrink: 0; }
-    .saving-callout h4 { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 10px; letter-spacing: 0.03em; }
-    .saving-callout p { font-size: 15px; font-weight: 400; color: var(--muted); line-height: 1.85; letter-spacing: 0.02em; }
+    .definition-card p {
+      font-size: 17px;
+      color: var(--text);
+      line-height: 1.9;
+      letter-spacing: 0.04em;
+    }
+    .definition-card .key-points {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 2px solid var(--border);
+    }
+    .definition-card .key-points h4 {
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+    }
+    .definition-card .key-points ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .definition-card .key-points li {
+      font-size: 15px;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      padding-left: 28px;
+      position: relative;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .definition-card .key-points li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
 
-    .prog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-    .prog-card {
-      background: var(--navy2); border-radius: 20px; overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.06);
-      transition: all 0.35s;
+    /* ===== TAG LEGAL PROTECTION ===== */
+    .tag-legal-box {
+      max-width: 900px;
+      margin: 40px auto 0;
+      background: linear-gradient(135deg, rgba(0,196,180,0.1) 0%, rgba(0,229,212,0.1) 100%);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 32px;
     }
-    .prog-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
-    .prog-icon {
-      width: 56px; height: 56px; border-radius: 14px;
-      background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.2);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 26px; margin: 36px 36px 24px;
+    .tag-legal-box .title {
+      font-size: 18px;
+      color: var(--text);
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: 0.03em;
+      text-align: center;
     }
-    .prog-body { padding: 0 36px 36px; }
-    .prog-body h4 { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 12px; letter-spacing: 0.02em; }
-    .prog-body p { font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.45); line-height: 1.85; letter-spacing: 0.02em; }
+    .tag-legal-box .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .tag-legal-box .item {
+      text-align: center;
+    }
+    .tag-legal-box .item .icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+    .tag-legal-box .item h5 {
+      font-size: 16px;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+    .tag-legal-box .item p {
+      font-size: 14px;
+      color: var(--text-light);
+      line-height: 1.6;
+      letter-spacing: 0.04em;
+    }
 
-    .wechat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
-    .wechat-info h3 { font-size: 34px; font-weight: 700; color: var(--text); margin-bottom: 20px; line-height: 1.25; letter-spacing: 0.01em; }
-    .wechat-info p { font-size: 16px; font-weight: 400; color: var(--muted); line-height: 2; margin-bottom: 12px; letter-spacing: 0.02em; }
-    .wechat-info p strong { color: var(--text); font-weight: 600; }
-    .wechat-id-row {
-      display: flex; align-items: center; gap: 14px;
-      margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border);
+    /* ===== PATH ===== */
+    .path {
+      background: #fff;
+      position: relative;
+      overflow: hidden;
     }
-    .wechat-icon {
-      width: 48px; height: 48px; background: #07c160; border-radius: 12px;
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    .path::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 500px;
+      height: 500px;
+      background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=500&h=500&fit=crop') center/cover;
+      border-radius: 50%;
+      opacity: 0.15;
+      z-index: 0;
     }
-    .wechat-id-row span { font-size: 14px; color: var(--muted); letter-spacing: 0.04em; }
-    .wechat-qr-box {
-      background: var(--bg2); border-radius: 24px;
-      padding: 48px; text-align: center;
+    .path .container { position: relative; z-index: 1; }
+    .path-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      max-width: 1200px;
+      margin: 0 auto;
     }
-    .wechat-qr-box img {
-      width: 280px; height: 280px; border-radius: 16px;
-      background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,0.06);
-      display: block; margin: 0 auto 20px;
+    .path-card {
+      background: var(--bg-alt);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      transition: all 0.3s;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      text-align: center;
     }
-    .wechat-qr-box .label { font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: 0.04em; }
-    .wechat-qr-box .sub   { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 0.05em; }
+    .path-card:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(0,196,180,0.12);
+    }
+    .path-card .step {
+      font-size: 14px;
+      color: var(--primary-light);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      margin-bottom: 14px;
+    }
+    .path-card h3 {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+      letter-spacing: 0.03em;
+    }
+    .path-card p {
+      color: var(--text-light);
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      line-height: 1.8;
+    }
 
-    .form-card {
-      background: var(--bg2); border-radius: 24px;
-      padding: 52px 48px;
+    /* ===== UC SCHOOLS ===== */
+    .uc-schools {
+      background: var(--bg-alt);
     }
-    .form-card h3 { font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 32px; letter-spacing: 0.02em; }
-    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .form-group { margin-bottom: 18px; }
-    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 8px; letter-spacing: 0.06em; text-transform: uppercase; }
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%; padding: 14px 16px;
-      border: 1px solid var(--border); border-radius: 12px;
-      font-size: 16px; font-family: var(--font-body);
-      background: #fff; color: var(--text);
-      letter-spacing: 0.02em; transition: all 0.2s;
+    .uc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
     }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
-    }
-    .form-group textarea { resize: vertical; min-height: 96px; }
-    .submit-btn {
-      width: 100%; padding: 16px;
-      background: var(--gold); color: var(--navy);
-      border: none; border-radius: 980px;
-      font-size: 15px; font-weight: 700; cursor: pointer;
-      letter-spacing: 0.05em; transition: all 0.25s; margin-top: 8px;
-    }
-    .submit-btn:hover { background: var(--gold2); transform: translateY(-1px); box-shadow: 0 6px 24px rgba(201,168,76,0.3); }
-
-    .contact-info { }
-    .contact-info h3 { font-size: 28px; font-weight: 700; color: var(--text); margin-bottom: 40px; letter-spacing: 0.02em; }
-    .contact-row { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 30px; }
-    .contact-icon {
-      width: 44px; height: 44px; background: rgba(201,168,76,0.1);
-      border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      font-size: 20px; flex-shrink: 0;
-    }
-    .contact-label { font-size: 11px; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 5px; }
-    .contact-value { font-size: 16px; font-weight: 400; color: var(--text); line-height: 1.7; letter-spacing: 0.02em; }
-    .contact-value a { color: var(--text); text-decoration: none; }
-    .contact-value a:hover { color: var(--gold); }
-
-    .cta-section {
-      padding: 130px 40px; text-align: center;
-      background: var(--navy);
-      position: relative; overflow: hidden;
-    }
-    .cta-section::before {
-      content: ''; position: absolute; inset: 0;
-      background: radial-gradient(ellipse 50% 60% at 50% 50%, rgba(201,168,76,0.1) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .cta-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
-    .cta-section h2 { font-size: clamp(38px, 5vw, 60px); font-weight: 700; color: #fff; margin-bottom: 20px; line-height: 1.1; letter-spacing: -0.01em; }
-    .cta-section p { font-size: 17px; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 1.9; margin-bottom: 44px; letter-spacing: 0.02em; }
-    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 36px; }
-    .cta-trust { display: flex; gap: 32px; justify-content: center; flex-wrap: wrap; }
-    .cta-trust span { font-size: 13px; color: rgba(255,255,255,0.35); display: flex; align-items: center; gap: 8px; letter-spacing: 0.04em; }
-
-    footer { background: #080f18; padding: 44px 40px; }
-    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .footer-brand { font-size: 13px; color: rgba(255,255,255,0.3); letter-spacing: 0.04em; }
-    .footer-links { display: flex; gap: 28px; }
-    .footer-links a { font-size: 13px; color: rgba(255,255,255,0.3); text-decoration: none; letter-spacing: 0.04em; transition: color 0.2s; }
-    .footer-links a:hover { color: var(--gold); }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(24px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    .divider { height: 1px; background: var(--border); max-width: 1200px; margin: 0 auto; }
-
     @media (max-width: 1024px) {
-      .grid-4 { grid-template-columns: repeat(2, 1fr); }
-      .hero-stats { grid-template-columns: repeat(2, 1fr); }
-      .wechat-grid { grid-template-columns: 1fr; gap: 48px; }
+      .uc-grid { grid-template-columns: repeat(2, 1fr); }
     }
+    @media (max-width: 600px) {
+      .uc-grid { grid-template-columns: 1fr; }
+    }
+    .uc-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: block;
+      position: relative;
+      overflow: hidden;
+    }
+    .uc-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .uc-card:hover {
+      border-color: var(--primary-light);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(0,196,180,0.12);
+    }
+    .uc-card:hover::before {
+      transform: scaleX(1);
+    }
+    .uc-card .ranking-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 16px;
+    }
+    .uc-card .name-cn {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+      letter-spacing: 0.03em;
+    }
+    .uc-card .name-en {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+    }
+    .uc-card .visit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--primary-light);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: gap 0.3s;
+    }
+    .uc-card:hover .visit {
+      gap: 10px;
+    }
+    .uc-card .visit::after {
+      content: '→';
+      transition: transform 0.3s;
+    }
+    .uc-card:hover .visit::after {
+      transform: translateX(3px);
+    }
+    .uc-source {
+      max-width: 800px;
+      margin: 48px auto 0;
+      text-align: center;
+      padding: 24px;
+      background: #fff;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+    }
+    .uc-source p {
+      font-size: 15px;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+    .uc-source a {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      transition: background 0.3s;
+    }
+    .uc-source a:hover {
+      background: var(--primary-dark);
+    }
+
+    /* ===== STATS ===== */
+    .stats {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .stats::after {
+      content: '';
+      position: absolute;
+      bottom: -100px;
+      left: -100px;
+      width: 500px;
+      height: 500px;
+      background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=500&h=500&fit=crop') center/cover;
+      border-radius: 50%;
+      opacity: 0.15;
+      z-index: 0;
+    }
+    .stats .container { position: relative; z-index: 1; }
+    .stats h2 { color: #fff; }
+    .stats .lead { color: rgba(255,255,255,0.92); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 48px;
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .stat .num {
+      font-size: 56px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .stat .num .unit { font-size: 32px; color: var(--accent-light); margin-left: 6px; }
+    .stat .label {
+      margin-top: 16px;
+      font-size: 16px;
+      color: rgba(255,255,255,0.95);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== WHY US ===== */
+    .why {
+      background: #fff;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 36px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .why-item {
+      display: flex; gap: 18px; align-items: flex-start;
+      background: var(--bg-alt);
+      padding: 28px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      transition: all 0.3s;
+    }
+    .why-item:hover {
+      border-color: var(--primary-light);
+      box-shadow: 0 12px 32px rgba(0,196,180,0.1);
+    }
+    .why-item .icon {
+      flex-shrink: 0;
+      width: 52px; height: 52px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #fff;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .why-item h4 {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
+    }
+    .why-item p {
+      font-size: 16px;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      line-height: 1.8;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #fff;
+    }
+    .contact h2 { color: #fff; }
+    .contact .lead { color: rgba(255,255,255,0.92); }
+    .contact-card {
+      background: rgba(0,196,180,0.12);
+      border: 2px solid rgba(0,196,180,0.25);
+      border-radius: 20px;
+      padding: 52px;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+    .contact-card h3 {
+      font-size: 26px;
+      margin-bottom: 20px;
+      color: #fff;
+      letter-spacing: 0.03em;
+      font-weight: 600;
+    }
+    .contact-card .phone {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--accent-light);
+      margin-bottom: 28px;
+      letter-spacing: 0.06em;
+    }
+    .contact-card .qr {
+      width: 260px; height: 260px;
+      margin: 28px auto;
+      border-radius: 16px;
+      background: #fff;
+      padding: 18px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    .contact-card .qr img { width: 100%; height: 100%; object-fit: contain; }
+    .contact-card .note {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 20px;
+      box-shadow: 0 4px 16px rgba(0,196,180,0.35);
+      letter-spacing: 0.06em;
+    }
+    .contact-card p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.96);
+      margin-top: 24px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0f172a;
+      color: rgba(255,255,255,0.75);
+      padding: 52px 24px;
+      text-align: center;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+    }
+    footer .name { color: #fff; font-weight: 600; font-size: 17px; margin-bottom: 10px; letter-spacing: 0.03em; }
+    footer .company { color: var(--accent-light); font-weight: 500; margin-bottom: 14px; letter-spacing: 0.04em; }
+
+    /* ===== VERSION TAG ===== */
+    .version-tag {
+      position: fixed; bottom: 12px; right: 12px;
+      background: var(--accent); color: #fff;
+      padding: 7px 14px; border-radius: 6px;
+      font-size: 11px; font-weight: 600;
+      z-index: 999;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .section { padding: 80px 24px; }
-      .container { padding: 0 24px; }
-      .grid-3 { grid-template-columns: 1fr; }
-      .grid-4 { grid-template-columns: 1fr; }
-      .compare-grid { grid-template-columns: 1fr; }
-      .prog-grid { grid-template-columns: 1fr; }
-      .cost-grid { grid-template-columns: 1fr; }
-      .form-row { grid-template-columns: 1fr; }
-      .saving-callout { flex-direction: column; gap: 20px; padding: 32px; }
-      .hero-inner { padding-left: 24px; padding-right: 24px; }
-      .cta-section { padding: 80px 24px; }
-      footer { padding: 32px 24px; }
-      .footer-inner { flex-direction: column; align-items: flex-start; }
-      .hero-stats { grid-template-columns: repeat(2, 1fr); }
-      .wechat-qr-box img { width: 240px; height: 240px; }
-      .form-card { padding: 32px 24px; }
+      .hero { padding: 80px 20px 60px; }
+      section { padding: 60px 20px; }
+      .contact-card { padding: 36px 24px; }
+      .definition-card { padding: 28px 24px; }
+      .path::before, .stats::after { opacity: 0.1; }
     }
   </style>
 </head>
 <body>
 
+<!-- 版本標識 -->
+<div class="version-tag">DRAFT v16 · 2026-08-06</div>
+
 <!-- NAV -->
-<nav class="nav">
+<nav>
   <div class="nav-inner">
-    <a href="#top" class="logo">
-      <div style="width:34px;height:34px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;">📚</div>
-      <div class="logo-text">
-        <span class="logo-cn">派客教育（香港）</span>
-        <span class="logo-en">Prep-IN Education (Hong Kong)</span>
-      </div>
-    </a>
-    <div class="nav-links">
-      <a href="#p1">認識 CC→UC</a>
-      <a href="#p2">路徑對比</a>
-      <a href="#p3">合法性</a>
-      <a href="#p4">費用</a>
-      <a href="#wechat">微信</a>
-      <a href="#contact" class="nav-cta">免費評估</a>
+    <div class="nav-logo">
+      <img src="/Logo.jpg" alt="派客教育（香港）Prep-IN Education">
     </div>
+    <ul class="nav-links">
+      <li><a href="#definitions">名詞解釋</a></li>
+      <li><a href="#path">升學路徑</a></li>
+      <li><a href="#uc">UC 院校</a></li>
+      <li><a href="#stats">數據</a></li>
+      <li><a href="#why">為何選我們</a></li>
+      <li><a href="#contact">聯絡</a></li>
+    </ul>
   </div>
 </nav>
 
 <!-- HERO -->
-<section class="hero" id="top">
-  <div class="hero-inner">
-    <div class="hero-label">派客教育（香港）Prep-IN Education (Hong Kong)</div>
-    <h1>更確定的<br><em>升學方式</em></h1>
-    <p class="hero-sub">
-      不是省錢的捷徑，是加州政府立法保障的官方升學路徑。<br>
-      讓孩子用另一套規則，重新競争加州大學。
+<header class="hero">
+  <div class="container">
+    <h1>加州社區學院 <span class="accent">CC→UC</span> 官方升學路徑</h1>
+    <p class="subtitle">
+      派客教育（香港）專注加州社區學院轉加州大學升學規劃
+      <strong>CC→UC 路徑在加州實施 60+ 年，加州立法保障</strong>
     </p>
-    <div class="hero-actions">
-      <a href="#contact" class="btn-gold">免費升學評估 →</a>
-
+    <div class="badges">
+      <span class="badge">✓ 加州立法保障</span>
+      <span class="badge">✓ 6 所 UC 分校 TAG</span>
+      <span class="badge">✓ UCLA TAP 51 所簽約學院</span>
+      <span class="badge">✓ 60 個可轉學分</span>
     </div>
-
-    <div class="hero-stats">
-      <div class="h-stat">
-        <div class="num">75%</div>
-        <div class="desc">CC 轉 UC 申請者成功獲得錄取<span class="src">UC Official Data, 2025</span></div>
-      </div>
-      <div class="h-stat">
-        <div class="num">91%</div>
-        <div class="desc">UC 轉學生來自加州社區學院<span class="src">UC Official Data, 2025</span></div>
-      </div>
-      <div class="h-stat">
-        <div class="num">49%</div>
-        <div class="desc">加州高中生選擇先讀 CC<span class="src">CA Dept. of Education, 2025</span></div>
-      </div>
-      <div class="h-stat">
-        <div class="num">$0</div>
-        <div class="desc">低收入家庭可獲全額資助學費<span class="src">UC Financial Aid</span></div>
-      </div>
-    </div>
+    <a href="#contact" class="cta">免費升學諮詢</a>
   </div>
-</section>
+</header>
 
-<!-- MARQUEE -->
-<div class="marquee-strip">
-  <div class="marquee-inner">
-    <span>⚖️ 加州立法保障 · 60+ 年歷史</span>
-    <span>📍 派客教育（香港）Prep-IN Education (Hong Kong)</span>
-    <span>🎓 CC→UC 官方升學路徑</span>
-    <span>✅ 6 所 UC 分校提供 TAG 保證錄取</span>
-    <span>🌉 加州社區學院 × 加州大學</span>
-    <span>📞 +852 5104 5829</span>
-    <span>⚖️ 加州立法保障 · 60+ 年歷史</span>
-    <span>📍 派客教育（香港）Prep-IN Education (Hong Kong)</span>
-    <span>🎓 CC→UC 官方升學路徑</span>
-    <span>✅ 6 所 UC 分校提供 TAG 保證錄取</span>
-    <span>🌉 加州社區學院 × 加州大學</span>
-    <span>📞 +852 5104 5829</span>
-  </div>
-</div>
-
-<!-- PART 1 -->
-<section class="section" id="p1">
+<!-- DEFINITIONS: CC, UC, TAG -->
+<section id="definitions" class="definition-section">
   <div class="container">
-    <div class="s-head">
-      <div class="s-label">Part 01</div>
-      <h2>什麼是 CC → UC？</h2>
-      <p class="s-lead">先把三個關鍵詞弄清楚，後面的內容就很容易理解。</p>
-    </div>
+    <h2>名詞解釋</h2>
+    <p class="lead">了解 CC、UC、TAG 三個核心概念，是理解加州轉學路徑的基礎。</p>
 
-    <div class="grid-3 reveal">
-      <div class="card">
-        <div class="card-body">
-          <div style="font-size:40px;margin-bottom:20px;">🏫</div>
-          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">詞語 1</div>
-          <h3 style="font-size:28px;font-weight:700;margin-bottom:4px;letter-spacing:0.02em;color:var(--text);">CC</h3>
-          <div style="font-size:13px;color:var(--muted);margin-bottom:18px;letter-spacing:0.04em;">Community College · 社區學院</div>
-          <p style="font-size:15px;color:var(--muted);line-height:1.9;letter-spacing:0.02em;">
-            兩年制公立院校，加州共有 <strong style="color:var(--text);">116 所</strong>，屬於加州高等教育三大系統之一（UC / CSU / CC）。並非「野雞學校」，受加州政府監管的正規院校。
-          </p>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-body">
-          <div style="font-size:40px;margin-bottom:20px;">🎓</div>
-          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">詞語 2</div>
-          <h3 style="font-size:28px;font-weight:700;margin-bottom:4px;letter-spacing:0.02em;color:var(--text);">UC</h3>
-          <div style="font-size:13px;color:var(--muted);margin-bottom:18px;letter-spacing:0.04em;">University of California · 加州大學</div>
-          <p style="font-size:15px;color:var(--muted);line-height:1.9;letter-spacing:0.02em;">
-            世界頂尖研究型公立大學系統，共 <strong style="color:var(--text);">9 所分校</strong>（伯克利、洛杉矶、聖地亞哥、戴維斯等）。CC 轉 UC 是加州教育體系的正規升學通道之一。
-          </p>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-body">
-          <div style="font-size:40px;margin-bottom:20px;">🤝</div>
-          <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;color:var(--gold);text-transform:uppercase;margin-bottom:12px;">詞語 3</div>
-          <h3 style="font-size:28px;font-weight:700;margin-bottom:4px;letter-spacing:0.02em;color:var(--text);">TAG</h3>
-          <div style="font-size:13px;color:var(--muted);margin-bottom:18px;letter-spacing:0.04em;">Transfer Admission Guarantee · 保證錄取</div>
-          <p style="font-size:15px;color:var(--muted);line-height:1.9;letter-spacing:0.02em;">
-            受<strong style="color:var(--text);">法律保障</strong>的錄取保障協議。學生在 CC 完成學業目標、達成規定要求，即<strong style="color:var(--text);">100% 獲 UC 分校錄取</strong>——不是面試抽獎。
-          </p>
-        </div>
+    <!-- CC -->
+    <div class="definition-card">
+      <span class="label">名詞解釋</span>
+      <h3>什麼是 CC？</h3>
+      <p class="full-name"><strong>CC</strong> = California Community Colleges（加州社區學院）</p>
+      <p>加州社區學院系統是全美規模最大的高等教育系統，包含 116 所學院，每年服務超過 200 萬學生。CC 提供兩年制副學士學位（Associate Degree）以及轉學課程，是加州公立高等教育體系的重要組成部分。</p>
+      <div class="key-points">
+        <h4>CC 的核心特點：</h4>
+        <ul>
+          <li>學費在美國公立大學中屬於較低水平</li>
+          <li>小班教學，教授專注教學</li>
+          <li>無需 SAT/ACT，入學門檻友好</li>
+          <li>提供轉學至 UC/CSU 的官方路徑</li>
+          <li>完成 60 學分可轉學 UC 大三</li>
+        </ul>
       </div>
     </div>
 
-    <div style="margin-top:60px;" class="reveal">
-      <h3 style="font-size:20px;font-weight:700;margin-bottom:24px;letter-spacing:0.03em;color:var(--text);">CC → UC 完整升學路徑</h3>
-      <div>
-        <div class="step">
-          <div class="step-num">01</div>
-          <div class="step-content">
-            <h4>中六畢業 → 進入 CC（社區學院）</h4>
-            <p>（內地稱「高中畢業」）就讀 1–2 年，修讀轉學必修課程（IGETC 課程體系）。</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">02</div>
-          <div class="step-content">
-            <h4>CC 在讀期間 → 申請 TAG（保證錄取）</h4>
-            <p>與 UC 分校簽約，鎖定錄取名額。6 所 UC 分校提供 TAG（戴維斯、爾灣、聖塔芭芭拉、河濱、默塞德、聖克魯茲）。</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">03</div>
-          <div class="step-content">
-            <h4>CC 畢業 → 直接轉入 UC（第三年）</h4>
-            <p>完成剩餘兩年學業，獲得<strong>加州大學正規學位</strong>，與直申 UC 的學生學位完全一致。</p>
-          </div>
-        </div>
+    <!-- UC -->
+    <div class="definition-card">
+      <span class="label">名詞解釋</span>
+      <h3>什麼是 UC？</h3>
+      <p class="full-name"><strong>UC</strong> = University of California（加州大學）</p>
+      <p>加州大學系統是全美最頂尖的公立大學系統，包含 10 所分校，其中多所位列全美公立大學前 25 名。UC 提供四年制本科、碩士及博士學位，是研究型大學，學術聲譽卓著。</p>
+      <div class="key-points">
+        <h4>UC 的核心特點：</h4>
+        <ul>
+          <li>全美頂尖公立大學系統</li>
+          <li>研究型大學，學術資源豐富</li>
+          <li>學位證書全球認可</li>
+          <li>多所分校進入全美公立前 25</li>
+          <li>接受 CC 轉學生，有專門轉學名額</li>
+        </ul>
       </div>
     </div>
 
-    <div style="background:#fffbf0;border:1px solid #fde68a;border-radius:16px;padding:28px 32px;margin-top:32px;display:flex;gap:16px;align-items:flex-start;" class="reveal">
-      <span style="font-size:24px;flex-shrink:0;margin-top:2px;">💡</span>
-      <div>
-        <div style="font-size:12px;font-weight:700;color:var(--gold);letter-spacing:0.1em;margin-bottom:8px;">關鍵認知</div>
-        <p style="font-size:16px;color:#92400e;line-height:1.9;letter-spacing:0.02em;">CC 轉 UC 不是「降級」，而是<strong>用兩年時間重新準備，用更好的成績申請更好的大學</strong>。最終學位與直申 UC 的學生完全一致。</p>
+    <!-- TAG -->
+    <div class="definition-card">
+      <span class="label">名詞解釋</span>
+      <h3>什麼是 TAG？</h3>
+      <p class="full-name"><strong>TAG</strong> = Transfer Admission Guarantee（轉學錄取保證）</p>
+      <p>TAG 是加州社區學院（CC）與加州大學（UC）系統之間簽訂的<strong>官方書面協議</strong>。符合條件的社區學院學生，在完成指定課程並達到 GPA 要求後，<strong>可獲得特定 UC 分校的錄取保證</strong>。</p>
+      
+      <!-- TAG 法律保护 -->
+      <div class="tag-legal-box">
+        <div class="title">TAG 的法律保護力</div>
+        <div class="grid">
+          <div class="item">
+            <div class="icon">📜</div>
+            <h5>書面協議</h5>
+            <p>正式書面協議，非口頭承諾，具有法律約束力</p>
+          </div>
+          <div class="item">
+            <div class="icon">🏛️</div>
+            <h5>法規支持</h5>
+            <p>建立在加州高等教育法律框架內，受法律認可</p>
+          </div>
+          <div class="item">
+            <div class="icon">✅</div>
+            <h5>條件明確</h5>
+            <p>課程、GPA、期限等條件透明公開，可核查</p>
+          </div>
+          <div class="item">
+            <div class="icon">🔒</div>
+            <h5>官方保障</h5>
+            <p>UC 官方政策背書，6 所分校正式參與</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- PART 2 -->
-<section class="section section--warm" id="p2">
+<!-- PATH -->
+<section id="path" class="path">
   <div class="container">
-    <div class="s-head s-head--center">
-      <div class="s-label" style="justify-content:center;">Part 02</div>
-      <h2>兩條路，差距有多大？</h2>
-      <p class="s-lead s-head--center">用同一把尺量兩條路徑，你就知道為什麼這條路更值得考慮。</p>
-    </div>
-
-    <div class="compare-grid reveal">
-      <div class="compare-card trad">
-        <div class="card-badge">高風險</div>
-        <h3>美本直申 UC</h3>
-        <div class="cmp-row"><div class="icon">✗</div><div><strong>錄取率 9–15%</strong><span>全美最低檔次 UC 競爭激烈</span></div></div>
-        <div class="cmp-row"><div class="icon">✗</div><div><strong>全球 21 萬人競爭</strong><span>要戰勝幾乎所有申請者</span></div></div>
-        <div class="cmp-row"><div class="icon">✗</div><div><strong>高中 GPA 3.9–4.0</strong><span>硬性門檻，沒有商量餘地</span></div></div>
-        <div class="cmp-row"><div class="icon">✗</div><div><strong>SAT 1500+ / ACT 34+</strong><span>備考週期長，長期干擾學業</span></div></div>
-        <div class="cmp-row"><div class="icon">✗</div><div><strong>托福 110+ / 雅思 6.5+</strong><span>語言門檻高，準備壓力大</span></div></div>
-        <div class="cmp-row"><div class="icon">✗</div><div><strong>豐富履歷 + 志願者 + 競賽</strong><span>提前數年規劃，包裝要求極高</span></div></div>
-        <div class="cmp-row"><div class="icon">✗</div><div><strong>文書決定生死</strong><span>與全球頂尖學生競爭文書質量</span></div></div>
+    <h2>三步升學路徑</h2>
+    <p class="lead">CC→UC 已經在加州實施 60 餘年，是加州本地主流升學通道，合法、確定、經濟。</p>
+    <div class="path-grid">
+      <div class="path-card">
+        <div class="step">STEP 01</div>
+        <h3>入讀加州社區學院</h3>
+        <p>完成 60 個可轉學分，學費約 UC 本校的 1/3。</p>
       </div>
-
-      <div class="compare-card rec">
-        <div class="card-badge">高確定性</div>
-        <h3>CC 轉 UC</h3>
-        <div class="cmp-row"><div class="icon">✓</div><div><strong>TAG 保證錄取</strong><span>達成學業要求 = 100% 獲 UC 錄取</span></div></div>
-        <div class="cmp-row"><div class="icon">✓</div><div><strong>約 4.4 萬人申請</strong><span>競爭規模遠小於直申</span></div></div>
-        <div class="cmp-row"><div class="icon">✓</div><div><strong>不看高中 GPA</strong><span>只看 CC 期間 GPA，重新開始</span></div></div>
-        <div class="cmp-row"><div class="icon">✓</div><div><strong>不需要 SAT</strong><span>省去備考時間，專注大學課程</span></div></div>
-        <div class="cmp-row"><div class="icon">✓</div><div><strong>托福 60–90+ / 雅思 5.5+</strong><span>語言門檻友善，準備壓力較小</span></div></div>
-        <div class="cmp-row"><div class="icon">✓</div><div><strong>無需履歷包裝</strong><span>學術成績為主，不看背景活動</span></div></div>
-        <div class="cmp-row"><div class="icon">✓</div><div><strong>標準化轉學動機文書</strong><span>說清楚為什麼想轉，門檻合理</span></div></div>
+      <div class="path-card">
+        <div class="step">STEP 02</div>
+        <h3>簽訂 TAG 保錄協議</h3>
+        <p>符合條件可簽 TAG 保錄 6 所 UC 分校之一。</p>
       </div>
-    </div>
-
-    <div style="background:#f5f5f7;border-radius:16px;padding:28px 32px;margin-top:32px;display:flex;gap:16px;align-items:flex-start;" class="reveal">
-      <span style="font-size:24px;flex-shrink:0;margin-top:2px;">🎯</span>
-      <div>
-        <div style="font-size:12px;font-weight:700;color:var(--text);letter-spacing:0.1em;margin-bottom:8px;">本節小結</div>
-        <p style="font-size:16px;color:var(--muted);line-height:1.9;letter-spacing:0.02em;">兩條路的差距不只是分數線，而是<strong style="color:var(--text);">遊戲規則完全不同</strong>。直申 UC 是不確定性極高的彩票遊戲；CC 轉 UC 是一套有法律保障、標準清晰的升學路徑。</p>
+      <div class="path-card">
+        <div class="step">STEP 03</div>
+        <h3>轉學 UC 大三</h3>
+        <p>完成 60 學分後以大三學生身份入讀 UC，畢業獲 UC 學位。</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- PART 3 -->
-<section class="section section--dark" id="p3">
+<!-- UC SCHOOLS -->
+<section id="uc" class="uc-schools">
   <div class="container">
-    <div class="s-head">
-      <div class="s-label">Part 03 · 合法性</div>
-      <h2 class="white">這條路合法嗎？</h2>
-      <p class="s-lead dark">直接從法律源頭說清楚。</p>
+    <h2>加州大學（UC）院校排名</h2>
+    <p class="lead">加州大學系統是全美最頂尖的公立大學系統，多所分校位列全美公立大學前 25 名。</p>
+    <div class="uc-grid">
+      <a href="https://www.berkeley.edu/" target="_blank" rel="noopener" class="uc-card">
+        <span class="ranking-badge">全美公立 #1</span>
+        <div class="name-cn">UC 伯克利</div>
+        <div class="name-en">UC Berkeley</div>
+        <span class="visit">訪問官網</span>
+      </a>
+      <a href="https://www.ucla.edu/" target="_blank" rel="noopener" class="uc-card">
+        <span class="ranking-badge">全美公立 #2</span>
+        <div class="name-cn">UC 洛杉磯</div>
+        <div class="name-en">UCLA</div>
+        <span class="visit">訪問官網</span>
+      </a>
+      <a href="https://ucsd.edu/" target="_blank" rel="noopener" class="uc-card">
+        <span class="ranking-badge">全美公立 #6</span>
+        <div class="name-cn">UC 聖地亞哥</div>
+        <div class="name-en">UC San Diego</div>
+        <span class="visit">訪問官網</span>
+      </a>
+      <a href="https://www.ucdavis.edu/" target="_blank" rel="noopener" class="uc-card">
+        <span class="ranking-badge">全美公立 #9</span>
+        <div class="name-cn">UC 戴維斯</div>
+        <div class="name-en">UC Davis</div>
+        <span class="visit">訪問官網</span>
+      </a>
+      <a href="https://www.uci.edu/" target="_blank" rel="noopener" class="uc-card">
+        <span class="ranking-badge">全美公立 #9</span>
+        <div class="name-cn">UC 爾灣</div>
+        <div class="name-en">UC Irvine</div>
+        <span class="visit">訪問官網</span>
+      </a>
+      <a href="https://www.ucsb.edu/" target="_blank" rel="noopener" class="uc-card">
+        <span class="ranking-badge">全美公立 #14</span>
+        <div class="name-cn">UC 聖塔芭芭拉</div>
+        <div class="name-en">UC Santa Barbara</div>
+        <span class="visit">訪問官網</span>
+      </a>
+      <a href="https://ucr.edu/" target="_blank" rel="noopener" class="uc-card">
+        <span class="ranking-badge">全美公立 #25</span>
+        <div class="name-cn">UC 河濱</div>
+        <div class="name-en">UC Riverside</div>
+        <span class="visit">訪問官網</span>
+      </a>
+      <a href="https://www.ucmerced.edu/" target="_blank" rel="noopener" class="uc-card">
+        <span class="ranking-badge">全美公立 #25</span>
+        <div class="name-cn">UC 默塞德</div>
+        <div class="name-en">UC Merced</div>
+        <span class="visit">訪問官網</span>
+      </a>
     </div>
-
-    <div class="grid-3 reveal">
-      <div class="legal-item" style="margin-bottom:0;">
-        <div class="year">1960 年</div>
-        <h4>加州高等教育總體規劃</h4>
-        <p>加州議會立法通過，強制建立 CC 轉 UC 通道。以法律形式確立社區學院作為加州高等教育三大系統之一的地位。</p>
-      </div>
-      <div class="legal-item" style="margin-bottom:0;">
-        <div class="year">2005 年</div>
-        <h4>SB 1440 聯邦法案</h4>
-        <p>施瓦辛格州長簽署，規定 CC 學生完成兩年學業並達標，即有資格轉入 UC / CSU。轉學權利受到法律明文保障。</p>
-      </div>
-      <div class="legal-item" style="margin-bottom:0;">
-        <div class="year">2021 年</div>
-        <h4>現代化改革法案</h4>
-        <p>AB 928 / AB 1111 等法案簡化轉學流程，統一 IGETC 課程要求，防止學生因選錯課而損失學分。</p>
-      </div>
-    </div>
-
-    <div class="legal-box reveal">
-      <h4>⚖️ 法律結論</h4>
-      <p>CC 轉 UC 不是「中介發明」的灰色路徑，而是加州政府主導、<strong>立法強制建立的法律保障通道</strong>。入境署官員審核時，這是加州教育體系的正規軌道。</p>
+    <div class="uc-source">
+      <p>📊 排名數據來源：U.S. News & World Report 2026 全美最佳公立大學排名</p>
+      <a href="https://www.usnews.com/best-colleges/rankings/national-universities/top-public" target="_blank" rel="noopener">前往 US News 查看完整排名 →</a>
     </div>
   </div>
 </section>
 
-<!-- PART 4 - LOCAL -->
-<section class="section" id="p4local">
+<!-- STATS -->
+<section id="stats" class="stats">
   <div class="container">
-    <div class="s-head s-head--center">
-      <div class="s-label" style="justify-content:center;">Part 04</div>
-      <h2>這是加州本地學生的主流選擇</h2>
-      <p class="s-lead s-head--center">不是留學生的專屬路徑，是加州本地家庭的主流升學方式。</p>
-    </div>
-
-    <div class="grid-3 reveal">
-      <div class="stat-card">
-        <div class="big">49%</div>
-        <h4>加州高中生選擇 CC</h4>
-        <p>每年近半數的加州高中畢業生選擇先進入社區學院，再轉入四年制大學。</p>
-        <div class="src">California Dept. of Education, 2025</div>
+    <h2>值得信賴的數據</h2>
+    <p class="lead">加州社區學院體系是全美規模最大的高等教育系統之一。</p>
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="num">75<span class="unit">%</span></div>
+        <div class="label">CC 轉學生 UC 錄取率</div>
       </div>
-      <div class="stat-card">
-        <div class="big">91%</div>
-        <h4>UC 轉學生來自 CC</h4>
-        <p>加州大學的轉學生中，絕大多數來自加州社區學院，遠超其他來源。</p>
-        <div class="src">UC Official Transfer Website, 2025</div>
+      <div class="stat">
+        <div class="num">6<span class="unit">所</span></div>
+        <div class="label">UC 分校簽訂 TAG</div>
       </div>
-      <div class="stat-card">
-        <div class="big">75%</div>
-        <h4>CC 轉 UC 申請成功率</h4>
-        <p>符合條件的 CC 轉學申請者中，75% 成功獲得 UC 錄取。</p>
-        <div class="src">UC Official Transfer Website, 2025</div>
+      <div class="stat">
+        <div class="num">51<span class="unit">所</span></div>
+        <div class="label">UCLA TAP 簽約學院</div>
       </div>
-    </div>
-
-    <div style="background:linear-gradient(135deg,#1e3a8a,#2563eb);border-radius:20px;padding:56px 64px;display:flex;gap:48px;align-items:center;margin-top:48px;" class="reveal">
-      <div style="flex:1;">
-        <h3 style="font-size:22px;font-weight:700;color:#fff;margin-bottom:18px;letter-spacing:0.03em;">給家長的核心洞察</h3>
-        <p style="font-size:16px;font-weight:300;color:rgba(255,255,255,0.75);line-height:2;letter-spacing:0.02em;">
-          入境署官員審核時看的是：這是不是一個正常、主流的教育選擇。<br><br>
-          <strong style="font-weight:600;color:#fff;">49% 的加州高中生選擇 CC</strong>——這說明這是當地家庭的主流選擇，<strong style="font-weight:600;color:#fff;">不是留學生專屬的奇怪路徑</strong>。
-        </p>
+      <div class="stat">
+        <div class="num">60<span class="unit">+</span></div>
+        <div class="label">年 CC→UC 路徑歷史</div>
       </div>
-      <div style="font-size:80px;flex-shrink:0;">📊</div>
     </div>
   </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- PART 5 - COST -->
-<section class="section section--warm" id="p4">
+<!-- WHY US -->
+<section id="why" class="why">
   <div class="container">
-    <div class="s-head s-head--center">
-      <div class="s-label" style="justify-content:center;">Part 05</div>
-      <h2>這條路貴不貴？</h2>
-      <p class="s-lead s-head--center">費用確實比直讀 UC 便宜，但不是最重要的。先算清楚，再說重點。</p>
-    </div>
-
-    <div class="grid-2 reveal">
-      <div class="cost-card trad">
-        <h3>傳統路徑</h3>
-        <div class="sub">UC 四年制直讀（國際生）</div>
-        <div class="cost-row"><span class="lbl">學費</span><span class="val">約 $45,000 / 學年</span></div>
-        <div class="cost-row"><span class="lbl">4 年總學費</span><span class="val">約 $180,000</span></div>
-        <div class="cost-row"><span class="lbl">生活費</span><span class="val">約 $20,000–$25,000 / 學年</span></div>
-        <div class="cost-row"><span class="lbl">4 年總費用</span><span class="val">約 $260,000+</span></div>
+    <h2>為何選派客教育（香港）</h2>
+    <p class="lead">立足香港、服務港人家庭與大灣區學生，連接加州公立大學體系。</p>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="icon">1</div>
+        <div>
+          <h4>香港在地服務</h4>
+          <p>香港註冊顧問公司，熟悉本地家長教育理念，升學規劃貼近家庭需求。</p>
+        </div>
       </div>
-      <div class="cost-card rec">
-        <h3>推薦路徑</h3>
-        <div class="sub">CC 2 年 + UC 2 年</div>
-        <div class="cost-row"><span class="lbl">CC 學費</span><span class="val">約 $12,000–$15,000 / 學年</span></div>
-        <div class="cost-row"><span class="lbl">UC 學費（國際生）</span><span class="val">約 $45,000 / 學年</span></div>
-        <div class="cost-row"><span class="lbl">省下費用</span><span class="val">約 $90,000–$120,000</span></div>
-        <div class="cost-row hi"><span class="lbl">節省</span><span class="val">約港幣 70–90 萬</span></div>
+      <div class="why-item">
+        <div class="icon">2</div>
+        <div>
+          <h4>CC→UC 專業專注</h4>
+          <p>只做加州社區學院轉 UC 升學路徑，深度理解 TAG、TAP、IGETC 三大轉學機制。</p>
+        </div>
       </div>
-    </div>
-
-    <div class="saving-callout reveal">
-      <div class="saving-num">-$90K</div>
-      <div>
-        <h4>省下來的錢可以用來……</h4>
-        <p>這不是白送錢，而是把錢花在更值得的地方：升學補習輔導、舊金山或洛杉矶租房、為孩子留教育金。</p>
+      <div class="why-item">
+        <div class="icon">3</div>
+        <div>
+          <h4>合法合規路徑</h4>
+          <p>加州立法保障的官方轉學通道，學位證書與四年制入讀完全等同，無後顧之憂。</p>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="icon">4</div>
+        <div>
+          <h4>費用經濟可控</h4>
+          <p>社區學院學費約 UC 本校 1/3，總留學費用顯著低於直接四年制就讀。</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="section section--dark2">
+<!-- CONTACT -->
+<section id="contact" class="contact">
   <div class="container">
-    <div class="s-head s-head--center">
-      <div class="s-label" style="justify-content:center;color:var(--gold);">派客教育（香港）服務</div>
-      <h2 class="white">為什麼選擇 Prep-IN？</h2>
-      <p class="s-lead dark">派客教育（香港）——專注 CC→UC 升學規劃</p>
-    </div>
-
-    <div class="prog-grid reveal">
-      <div class="prog-card">
-        <div class="prog-icon">🎯</div>
-        <div class="prog-body">
-          <h4>一對一升學評估</h4>
-          <p>根據孩子的實際情況，分析是否適合 CC→UC 路徑，制定個人化升學方案。完全免費。</p>
-        </div>
+    <h2>聯絡我們</h2>
+    <p class="lead">掃碼添加派客教育（香港）升學顧問，獲取專業升學建議。</p>
+    <div class="contact-card">
+      <h3>派客教育（香港）Prep-IN Education</h3>
+      <div class="phone">📞 +852 5104 5829</div>
+      <div class="qr">
+        <img src="/wechat-qr-final.jpg" alt="微信二維碼">
       </div>
-      <div class="prog-card">
-        <div class="prog-icon">📚</div>
-        <div class="prog-body">
-          <h4>CC 選校及課程規劃</h4>
-          <p>推薦適合的加州社區學院，規劃 IGETC 轉學課程，確保學分無損耗、可全部轉入 UC。</p>
-        </div>
-      </div>
-      <div class="prog-card">
-        <div class="prog-icon">🤝</div>
-        <div class="prog-body">
-          <h4>TAG 申請全程代辦</h4>
-          <p>代為申請 UC 分校保證錄取協議（TAG），跟進每一個審批環節，直到拿到錄取通知書。</p>
-        </div>
-      </div>
-      <div class="prog-card">
-        <div class="prog-icon">✈️</div>
-        <div class="prog-body">
-          <h4>簽證及落地支援</h4>
-          <p>協助準備入境文件，解答簽證疑難，安排抵達後的住宿、交通及學校報到等事宜。</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section" id="contact">
-  <div class="cta-inner">
-    <div class="s-label" style="justify-content:center;color:var(--gold);margin-bottom:24px;">派客教育（香港）Prep-IN Education (Hong Kong)</div>
-    <h2>與其猜測，<br>不如評估</h2>
-    <p>每個孩子的情況不同，適合的路徑也不同。填寫評估表，我們的顧問會根據孩子的實際情況，給出專業建議。</p>
-    <div class="cta-actions">
-
-      <a href="#wechat" class="btn-outline-white">💚 微信</a>
-      <a href="tel:+85251045829" class="btn-outline-white">📞 +852 5104 5829</a>
-    </div>
-    <div class="cta-trust">
-      <span>✅ 完全免費評估</span>
-      <span>✅ 24 小時內回覆</span>
-      <span>✅ 專業顧問一對一</span>
-    </div>
-  </div>
-</section>
-
-<!-- WECHAT -->
-<section class="section" id="wechat" style="padding-top:100px;padding-bottom:100px;">
-  <div class="container">
-    <div class="wechat-grid reveal">
-      <div class="wechat-info">
-        <div style="font-size:48px;margin-bottom:24px;">💚</div>
-        <h3>微信掃碼<br>一對一諮詢</h3>
-        <p>用微信聯絡顧問，<strong>24 小時內回覆</strong>。適合不方便打電話的家長，可傳送孩子成績單、學習情況等資料。</p>
-        <p>顧問會根據孩子的實際情況，給出<strong>專業、誠實的升學建議</strong>——不適合的路徑會直接告訴你。</p>
-        <div class="wechat-id-row">
-          <div class="wechat-icon">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8.5 13.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm7 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
-          </div>
-          <span>長按二維碼識別 · 或加微信 ID</span>
-        </div>
-      </div>
-      <div class="wechat-qr-box">
-        <img src="/wechat-qr-final.jpg" alt="派客教育微信二維碼" width="280" height="280" style="border-radius:16px;background:#fff;" />
-        <div class="label">掃碼加微信</div>
-        <div class="sub">派客教育（香港）Prep-IN Education (Hong Kong)</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<!-- CONTACT FORM -->
-<section class="section section--warm" style="padding-top:80px;padding-bottom:80px;">
-  <div class="container">
-    <div class="grid-2 reveal">
-      <div class="contact-info">
-        <h3>聯絡派客教育（香港）</h3>
-        <div class="contact-row">
-          <div class="contact-icon">🏢</div>
-          <div>
-            <div class="contact-label">公司地址</div>
-            <div class="contact-value">香港九龍觀塘 EASTCORE 11樓 1113室</div>
-          </div>
-        </div>
-        <div class="contact-row">
-          <div class="contact-icon">📞</div>
-          <div>
-            <div class="contact-label">電話</div>
-            <div class="contact-value"><a href="tel:+85251045829">+852 5104 5829</a></div>
-          </div>
-        </div>
-        <div class="contact-row">
-          <div class="contact-icon">🕐</div>
-          <div>
-            <div class="contact-label">辦公時間</div>
-            <div class="contact-value">週一至五 10:00–19:00<br>週六 10:00–14:00</div>
-          </div>
-        </div>
-        <div class="contact-row">
-          <div class="contact-icon">🌐</div>
-          <div>
-            <div class="contact-label">公司全稱</div>
-            <div class="contact-value" style="font-size:14px;">Prep-IN Education (Hong Kong) Consulting Management Company Limited<br>派客教育（香港）諮詢管理有限公司</div>
-          </div>
-        </div>
-      </div>
-      <div class="form-card">
-        <h3>免費升學評估表</h3>
-        <form onsubmit="handleSubmit(event)">
-          <div class="form-row">
-            <div class="form-group">
-              <label>姓名 *</label>
-              <input type="text" placeholder="你的姓名" required>
-            </div>
-            <div class="form-group">
-              <label>電話 *</label>
-              <input type="tel" placeholder="+852 XXXX XXXX" required>
-            </div>
-          </div>
-          <div class="form-group">
-            <label>電郵地址 *</label>
-            <input type="email" placeholder="your@email.com" required>
-          </div>
-          <div class="form-group">
-            <label>孩子現就讀年級</label>
-            <select>
-              <option value="">請選擇</option>
-              <option>小學（Primary）</option>
-              <option>中學（Secondary 1–3 / F.1–F.3）</option>
-              <option>高中（Secondary 4–6 / F.4–F.6）</option>
-              <option>大專 / 大學在讀</option>
-              <option>已完成學歷</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>想了解什麼？</label>
-            <textarea placeholder="孩子的情況或留學目標，隨意寫"></textarea>
-          </div>
-          <button type="submit" class="submit-btn">提交評估申請 →</button>
-        </form>
-      </div>
+      <div class="note">添加時請註明：諮詢</div>
+      <p>周一至周日 9:00–21:00 線上回覆</p>
     </div>
   </div>
 </section>
 
 <!-- FOOTER -->
 <footer>
-  <div class="footer-inner">
-    <div class="footer-brand">
-      © 2026 Prep-IN Education (Hong Kong) Consulting Management Company Limited<br>
-      派客教育（香港）諮詢管理有限公司
-    </div>
-    <div class="footer-links">
-      <a href="#top">回到頂部</a>
-      <a href="#wechat">微信</a>
-      <a href="#wechat">微信</a>
-    </div>
-  </div>
+  <div class="name">派客教育（香港）Prep-IN Education (Hong Kong)</div>
+  <div class="company">諮詢管理有限公司 · Consulting Management Company Limited</div>
+  <div>© 2026 Prep-IN Education. All rights reserved.</div>
 </footer>
-
-<script>
-function handleSubmit(e) {
-  e.preventDefault();
-  const btn = e.target.querySelector('.submit-btn');
-  btn.textContent = '✓ 已收到！24小時內聯絡你';
-  btn.style.background = 'var(--green)';
-  setTimeout(() => {
-    btn.textContent = '提交評估申請 →';
-    btn.style.background = '';
-    e.target.reset();
-  }, 3500);
-}
-
-const reveals = document.querySelectorAll('.reveal');
-const revealObs = new IntersectionObserver((entries) => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
-}, { threshold: 0.12 });
-reveals.forEach(el => revealObs.observe(el));
-</script>
 
 </body>
 </html>
